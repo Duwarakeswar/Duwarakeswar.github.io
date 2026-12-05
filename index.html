@@ -17,12 +17,28 @@ a:hover{color:#7d7568}
 
 /* hover states that the design file carried as style-hover attributes */
 .btn-resume:hover{background:#242220;color:#f3efe7}
-.media:hover img{transform:scale(1.025)}
+
+/* ---- project carousel ---- */
+.carousel{position:relative;margin:0;aspect-ratio:3 / 2;overflow:hidden;background:#111}
+.track{display:flex;height:100%;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;display:block}
+.cnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;
+  background:rgba(243,239,231,.82);color:#242220;font:400 22px/1 'Hanken Grotesk',Helvetica,Arial,sans-serif;
+  cursor:pointer;display:grid;place-items:center;padding:0 2px 3px;opacity:0;transition:opacity .25s,background .2s}
+.cnav.prev{left:12px;padding-right:4px}
+.cnav.next{right:12px;padding-left:4px}
+.carousel:hover .cnav,.cnav:focus-visible{opacity:1}
+.cnav:hover{background:#f3efe7}
+.cnav:focus-visible{outline:2px solid #f3efe7;outline-offset:2px}
+.dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:7px;pointer-events:none}
+.dots b{width:6px;height:6px;border-radius:50%;background:rgba(243,239,231,.45);transition:background .25s,transform .25s}
+.dots b.on{background:#f3efe7;transform:scale(1.25)}
+
+@media (hover:none){.cnav{opacity:1}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .media img{transition:none}
-  .media:hover img{transform:none}
+  .track{transition:none}
 }
 </style>
 </head>
@@ -31,7 +47,7 @@ a:hover{color:#7d7568}
 
 <header style="position:sticky;top:0;z-index:10;background:#f3efe7;border-bottom:1px solid #d9d2c4">
 <nav aria-label="Primary" style="max-width:1440px;margin:0 auto;padding:18px clamp(20px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-<a href="#top" style="font-weight:600;font-size:16px;letter-spacing:-0.01em;white-space:nowrap">Duwarakeswar D S</a>
+<a href="#top" aria-label="Duwarakeswar D S — back to top" style="font-weight:600;font-size:15px;letter-spacing:.14em;white-space:nowrap">DDS</a>
 <div style="display:flex;align-items:center;gap:clamp(16px,3vw,40px);font-size:15px">
 <a href="#work">Work</a>
 <a href="#about">About</a>
@@ -44,7 +60,7 @@ a:hover{color:#7d7568}
 <main id="top">
 <section aria-labelledby="hero-name" style="max-width:1440px;margin:0 auto;padding:clamp(56px,10vw,140px) clamp(20px,4vw,56px) clamp(56px,8vw,112px)">
 <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:clamp(40px,6vw,88px)">
-<p style="grid-column:1 / -1;margin:0;font-family:'Geist Mono',monospace;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#7d7568">Master of Design, IIT Kanpur &nbsp;·&nbsp; 2026 – 2028</p>
+<p style="grid-column:1 / -1;margin:0;font-size:17px;font-weight:400;letter-spacing:-0.005em;color:#7d7568">Master of Design, IIT Kanpur, 2026 – 2028</p>
 <h1 id="hero-name" style="grid-column:1 / -1;margin:0;font-weight:600;font-size:clamp(40px,9vw,89px);line-height:.92;letter-spacing:-0.045em">Duwarakeswar D S</h1>
 <div style="grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px 24px;border-top:1px solid #242220;padding-top:24px">
 <div style="display:flex;flex-direction:column;gap:28px;align-items:flex-start">
@@ -66,9 +82,17 @@ a:hover{color:#7d7568}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(40px,5vw,72px) 24px">
 
 <article style="display:flex;flex-direction:column;gap:20px">
-<a class="media" href="files/The-Last-Login-Portfolio.pdf" target="_blank" rel="noopener" aria-label="View project: The Last Login (PDF)" style="display:block;aspect-ratio:3 / 2;overflow:hidden;background:#111">
-<img src="assets/the-last-login.jpg" alt="A player seated at a CRT computer playing The Last Login while an audience watches" width="900" height="600" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease">
-</a>
+<figure class="carousel" data-carousel role="group" aria-roledescription="carousel" aria-label="The Last Login — project images">
+<div class="track">
+<img src="assets/work/ll-1.jpg" alt="The exhibition booth: a CRT monitor showing the game's title screen, band posters pinned to the wall behind it" width="1400" height="933">
+<img src="assets/work/ll-2.jpg" alt="A visitor seated at the CRT playing the game while three others watch over their shoulder" width="1400" height="933" loading="lazy">
+<img src="assets/work/ll-3.jpg" alt="In-game puzzle: a framed family photo captioned Look across the glass to wipe off the dust" width="1400" height="933" loading="lazy">
+<img src="assets/work/ll-4.jpg" alt="In-game puzzle: a fuse box with a four-digit counter and room switches" width="1400" height="933" loading="lazy">
+<img src="assets/work/ll-5.jpg" alt="The team assembling the exhibition room before the show" width="1400" height="933" loading="lazy">
+</div>
+<button class="cnav prev" type="button" aria-label="Previous image">‹</button>
+<button class="cnav next" type="button" aria-label="Next image">›</button>
+</figure>
 <div style="display:flex;justify-content:space-between;gap:16px;font-family:'Geist Mono',monospace;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;color:#6f685c"><span>Game design — accessible interaction</span></div>
 <h3 style="margin:0;font-size:clamp(28px,3vw,44px);font-weight:600;letter-spacing:-0.03em;line-height:1.05">The Last Login</h3>
 <p style="margin:0;font-size:17px;line-height:1.55;color:#4a4640;max-width:52ch;text-wrap:pretty">A game played entirely with the eyes: no keyboard, no mouse, no controller. Built in Unity with a Tobii eye tracker, it turns an accessibility constraint into the storytelling device. Audiences played it without instructions.</p>
@@ -77,9 +101,17 @@ a:hover{color:#7d7568}
 </article>
 
 <article style="display:flex;flex-direction:column;gap:20px">
-<a class="media" href="files/RUGGED-Portfolio.pdf" target="_blank" rel="noopener" aria-label="View project: RUGGED Mosquito Repellent Vaporizer (PDF)" style="display:block;aspect-ratio:3 / 2;overflow:hidden;background:#111">
-<img src="assets/rugged.jpg" alt="Render of the RUGGED mosquito repellent vaporizer with a hammertone textured top shell" width="1920" height="1280" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease">
-</a>
+<figure class="carousel" data-carousel role="group" aria-roledescription="carousel" aria-label="RUGGED vaporizer — project images">
+<div class="track">
+<img src="assets/work/rg-1.jpg" alt="Render of the RUGGED mosquito repellent vaporizer with a hammertone textured top shell" width="1400" height="933" loading="lazy">
+<img src="assets/work/rg-2.jpg" alt="Close-up of the hammertone in-mould texture across the top shell" width="1400" height="933" loading="lazy">
+<img src="assets/work/rg-3.jpg" alt="Close-up of the triangular vent sitting directly over the wick" width="1400" height="933" loading="lazy">
+<img src="assets/work/rg-4.jpg" alt="The vaporizer plugged in beside a lantern and a mug in a camp setting" width="1400" height="933" loading="lazy">
+<img src="assets/work/rg-5.jpg" alt="Sheet of twenty-one hand sketches exploring plates, steps and layers around a plug-in vaporizer" width="1400" height="933" loading="lazy">
+</div>
+<button class="cnav prev" type="button" aria-label="Previous image">‹</button>
+<button class="cnav next" type="button" aria-label="Next image">›</button>
+</figure>
 <div style="display:flex;justify-content:space-between;gap:16px;font-family:'Geist Mono',monospace;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;color:#6f685c"><span>Industrial design — CMF</span></div>
 <h3 style="margin:0;font-size:clamp(28px,3vw,44px);font-weight:600;letter-spacing:-0.03em;line-height:1.05">RUGGED <span style="font-weight:300;color:#6f685c">Mosquito Repellent Vaporizer</span></h3>
 <p style="margin:0;font-size:17px;line-height:1.55;color:#4a4640;max-width:52ch;text-wrap:pretty">A vaporizer designed around one attribute: rugged enough for the outdoors, refined enough for the store shelf. Made for camps, farms, verandas and the road, with a hammertone in-mould texture and a body built from stepped bands.</p>
@@ -99,7 +131,7 @@ a:hover{color:#7d7568}
 </div>
 <div style="display:flex;flex-direction:column;gap:24px;max-width:62ch;padding-top:calc(clamp(28px,3.4vw,48px) * 1.1 + 32px)">
 <p style="margin:0;font-size:clamp(20px,2vw,26px);line-height:1.4;letter-spacing:-0.01em;text-wrap:pretty">I studied Mechanical Engineering, worked on process engineering for a biogas project, and moved into design to make products that are both functional and easy to use.</p>
-<p style="margin:0;font-size:17px;line-height:1.6;color:#4a4640;text-wrap:pretty">After my B.E. at MIT, Anna University (2020 – 2024), I joined Enmas EPC Power Projects Ltd as a Graduate Engineer Trainee, preparing P&amp;IDs, compiling valve, line and equipment lists, and reviewing vendor pump offers. In my UG, I built personal projects: an interior pipeline inspection robot and a smart glove that translates sign language.</p>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#4a4640;text-wrap:pretty">After my B.E. at MIT, Anna University (2020 – 2024), I joined Enmas EPC Power Projects Ltd as a Graduate Engineer Trainee, preparing P&amp;IDs, compiling valve, line and equipment lists, and reviewing vendor pump offers. During my undergraduate degree, I built personal projects: an interior pipeline inspection robot and a smart glove that translates sign language.</p>
 <p style="margin:0;font-size:17px;line-height:1.6;color:#4a4640;text-wrap:pretty">Now at IIT Kanpur, my interests are understanding user needs and improving everyday experiences through practical, innovative solutions, from accessible interaction to the form and finish of products. I start from the constraint, test early with real people, and let the engineering inform the form.</p>
 </div>
 </div>
@@ -125,6 +157,7 @@ a:hover{color:#7d7568}
 <p style="margin:0;font-size:clamp(18px,1.8vw,24px);line-height:1.4;text-wrap:pretty">I am open to work with product design teams and studios. If you find my portfolio interesting, get in touch.</p>
 <div style="display:flex;flex-direction:column;gap:10px;font-size:clamp(18px,2vw,26px);letter-spacing:-0.01em">
 <a href="mailto:dookiamudha002@gmail.com" style="border-bottom:1px solid #242220;align-self:flex-start;padding-bottom:2px;word-break:break-all">dookiamudha002@gmail.com</a>
+<a href="https://www.behance.net/duwaraksekar" target="_blank" rel="noopener" style="border-bottom:1px solid #242220;align-self:flex-start;padding-bottom:2px">Behance ↗</a>
 <a href="https://www.linkedin.com/in/duwarakeswar-d-s-87b212214" target="_blank" rel="noopener" style="border-bottom:1px solid #242220;align-self:flex-start;padding-bottom:2px">LinkedIn ↗</a>
 </div>
 </div>
@@ -137,6 +170,7 @@ a:hover{color:#7d7568}
 <div style="max-width:1440px;margin:0 auto;padding:24px clamp(20px,4vw,56px);display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap;font-size:14px;color:#6f685c">
 <span>© 2026 Duwarakeswar D S</span>
 <div style="display:flex;gap:24px;flex-wrap:wrap">
+<a href="https://www.behance.net/duwaraksekar" target="_blank" rel="noopener">Behance</a>
 <a href="https://www.linkedin.com/in/duwarakeswar-d-s-87b212214" target="_blank" rel="noopener">LinkedIn</a>
 <a href="mailto:dookiamudha002@gmail.com">Email</a>
 <a href="#top">Back to top ↑</a>
@@ -144,5 +178,55 @@ a:hover{color:#7d7568}
 </div>
 </footer>
 </div>
+
+<script>
+(function () {
+  var HOVER_MS = 1800;
+  var canHover = window.matchMedia('(hover:hover)').matches;
+  var slow = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  document.querySelectorAll('[data-carousel]').forEach(function (box) {
+    var track = box.querySelector('.track');
+    var imgs = track.children;
+    var n = imgs.length;
+    if (n < 2) return;
+    var i = 0, timer = null, held = false;
+
+    var dots = document.createElement('div');
+    dots.className = 'dots';
+    dots.setAttribute('aria-hidden', 'true');
+    for (var k = 0; k < n; k++) dots.appendChild(document.createElement('b'));
+    box.appendChild(dots);
+
+    function show(next) {
+      i = (next + n) % n;
+      track.style.transform = 'translateX(' + (-i * 100) + '%)';
+      for (var k = 0; k < n; k++) {
+        dots.children[k].className = k === i ? 'on' : '';
+        // let the browser fetch the neighbours before they slide in
+        if (Math.abs(k - i) <= 1) imgs[k].loading = 'eager';
+      }
+    }
+
+    function play() { if (!held && !timer) timer = setInterval(function () { show(i + 1); }, HOVER_MS); }
+    function stop() { clearInterval(timer); timer = null; }
+
+    if (canHover && !slow) {
+      box.addEventListener('mouseenter', play);
+      box.addEventListener('mouseleave', function () { stop(); held = false; });
+    }
+
+    box.querySelector('.prev').addEventListener('click', function () { held = true; stop(); show(i - 1); });
+    box.querySelector('.next').addEventListener('click', function () { held = true; stop(); show(i + 1); });
+
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { held = true; stop(); show(i - 1); }
+      if (e.key === 'ArrowRight') { held = true; stop(); show(i + 1); }
+    });
+
+    show(0);
+  });
+})();
+</script>
 </body>
 </html>

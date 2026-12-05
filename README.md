@@ -6,10 +6,16 @@ A single static page. No build step, no dependencies, no framework — open `ind
 in a browser, or serve the folder.
 
 ```
-index.html              the whole site
-assets/                 portrait, project imagery
+index.html              the whole site, including the carousel script at the bottom
+assets/portrait.jpeg    About portrait
+assets/work/ll-*.jpg    The Last Login carousel, in order
+assets/work/rg-*.jpg    RUGGED carousel, in order
 files/                  resume + project PDFs (linked from the page)
 ```
+
+Carousel slides are 1400×933 (3:2). Most were cropped out of the project PDFs; to add
+one, drop a 3:2 JPEG into `assets/work/` and add an `<img>` with alt text to that
+project's `.track`. The script counts the images itself — nothing else to update.
 
 ## Editing
 
