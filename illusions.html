@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="bauhaus">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lateral Thinking Illusion Lab — Duwarakeswar D S</title>
+  <meta name="description" content="Interactive laboratory of 8 cognitive and optical illusions exploring lateral thinking, perceptual shifts, and color harmony." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/illusions.css" />
+</head>
+<body>
+
+  <!-- Sticky Top Bar with Color Harmony Switcher + Acoustic Audio -->
+  <header class="lab-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="index.html" class="back-link">← Portfolio</a>
+        <span class="sep">/</span>
+        <span class="lab-title">LATERAL ILLUSION LAB</span>
+      </div>
+
+      <div class="header-controls">
+        <div class="theme-switcher" role="group" aria-label="Color Harmony Theme">
+          <span class="ctrl-label">HARMONY</span>
+          <button class="theme-chip active" data-set-theme="bauhaus" title="Bauhaus Triadic — Obsidian, Chalk, Vermilion, Cobalt">
+            <i style="background:#0C0E12"></i><i style="background:#E84A27"></i><i style="background:#2B5EC4"></i>
+            <span>Bauhaus</span>
+          </button>
+          <button class="theme-chip" data-set-theme="rams" title="Braun / Dieter Rams — Warm Titanium, Charcoal, Signal Orange">
+            <i style="background:#EFECE6"></i><i style="background:#18181A"></i><i style="background:#EA5B0C"></i>
+            <span>Braun</span>
+          </button>
+          <button class="theme-chip" data-set-theme="nocturne" title="Nocturne Analogous + Gold — Deep Midnight, Bone, Champagne Gold">
+            <i style="background:#0A0C10"></i><i style="background:#18202C"></i><i style="background:#D8AC57"></i>
+            <span>Nocturne</span>
+          </button>
+          <button class="theme-chip" data-set-theme="botanical" title="Complementary Studio — Deep Pine, Ivory, Terracotta, Sage">
+            <i style="background:#101B17"></i><i style="background:#D95D39"></i><i style="background:#7FA893"></i>
+            <span>Pine</span>
+          </button>
+        </div>
+
+        <button id="sound-toggle" class="sound-pill" type="button" aria-pressed="false" title="Toggle soulful acoustic guitar harmonics">
+          <span class="wave-bars"><i></i><i></i><i></i></span>
+          <span id="sound-label">Acoustic: Off</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Intro Banner -->
+  <section class="intro">
+    <div class="container">
+      <p class="eyebrow">PERCEPTUAL STUDY · 8 INTERACTIVE ILLUSIONS · COLOR HARMONY SANDBOX</p>
+      <h1>Shift the frame.<br/>See what was hiding in plain sight.</h1>
+      <p class="intro-copy">
+        Every card below is a real cognitive or optical illusion built to trigger a <strong>lateral-thinking "Aha!" moment</strong>.
+        Play with the tweaks, test all four color harmonies above, and pick the exact illusion + palette you want as the signature of your portfolio.
+      </p>
+      <nav class="jump-pills" aria-label="Jump to illusion">
+        <a href="#ill-1">1 · Sugihara 3D</a>
+        <a href="#ill-2">2 · Fukuda Shadow</a>
+        <a href="#ill-3">3 · Rubin Reversal</a>
+        <a href="#ill-4">4 · Nine-Dot Box</a>
+        <a href="#ill-5">5 · Bias Proofs</a>
+        <a href="#ill-6">6 · Kanizsa Closure</a>
+        <a href="#ill-7">7 · Moiré Scanimation</a>
+        <a href="#ill-8">8 · Penrose &amp; Rebel UI</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 8 Illusions Grid -->
+  <main class="container lab-grid">
+
+    <!-- 1. Kokichi Sugihara Ambiguous Cylinder -->
+    <article id="ill-1" class="ill-card">
+      <div class="ill-head">
+        <div>
+          <span class="ill-num">01 · KOKICHI SUGIHARA</span>
+          <h2>Ambiguous 3D Cylinder</h2>
+        </div>
+        <span class="ill-tag" id="sugihara-readout">VIEW: CIRCLE (0°)</span>
+      </div>
+      <p class="ill-desc">
+        One single mathematical 3D surface: from the front it reads as a <strong>circle</strong>; rotated 180° (or seen in a mirror) the exact same rim reads as a <strong>square</strong>. Tilt from above to break the illusion.
+      </p>
+      <div class="stage-box">
+        <canvas id="canvas-sugihara" width="640" height="380"></canvas>
+        <div class="stage-hint">DRAG HORIZONTALLY TO ROTATE · OR TOGGLE MIRROR</div>
+      </div>
+      <div class="tweak-bar">
+        <label class="slider-wrap">
+          <span>Rotation</span>
+          <input id="sug-rot" type="range" min="0" max="360" value="0" />
+        </label>
+        <label class="slider-wrap">
+          <span>Tilt (Break)</span>
+          <input id="sug-tilt" type="range" min="28" max="88" value="45" />
+        </label>
+        <div class="btn-group">
+          <button class="tbtn" id="sug-flip">Rotate 180° ⇄</button>
+          <button class="tbtn" id="sug-mirror">Mirror Mode</button>
+          <button class="tbtn" id="sug-auto">Auto-Spin</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Shigeo Fukuda Dual-Perspective Shadow Sculpture -->
+    <article id="ill-2" class="ill-card">
+      <div class="ill-head">
+        <div>
+          <span class="ill-num">02 · SHIGEO FUKUDA</span>
+          <h2>Dual-Perspective Shadow Sculpture</h2>
+        </div>
+        <span class="ill-tag" id="fukuda-readout">SHADOW: ABSTRACT</span>
+      </div>
+      <p class="ill-desc">
+        Abstract floating parts in the center cast <strong>two completely different stories</strong> on the wall depending solely on the angle of light: an <strong>Engineering Gear</strong> at −45° and an <strong>Acoustic Guitar</strong> at +45°.
+      </p>
+      <div class="stage-box">
+        <canvas id="canvas-fukuda" width="640" height="380"></canvas>
+        <div class="stage-hint">MOVE CURSOR LEFT / RIGHT TO AIM THE STUDIO LIGHT</div>
+      </div>
+      <div class="tweak-bar">
+        <label class="slider-wrap">
+          <span>Light Angle</span>
+          <input id="fuk-angle" type="range" min="-60" max="60" value="0" />
+        </label>
+        <div class="btn-group">
+          <button class="tbtn" id="fuk-gear">−45° Gear</button>
+          <button class="tbtn" id="fuk-guitar">+45° Guitar</button>
+          <button class="tbtn" id="fuk-rays">Light Rays</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. Rubin's Vase / Figure-Ground Reversal -->
+    <article id="ill-3" class="ill-card">
+      <div class="ill-head">
+        <div>
+          <span class="ill-num">03 · GESTALT BISTABILITY</span>
+          <h2>Figure–Ground Reversal</h2>
+        </div>
+        <span class="ill-tag" id="rubin-readout">FOCUS: BALANCED</span>
+      </div>
+      <p class="ill-desc">
+        Your brain cannot see both at once: either the center is a <strong>sculpted industrial vessel</strong>, or the negative space is <strong>two human profiles</strong> facing each other. Shift the bias to feel your perception snap.
+      </p>
+      <div class="stage-box">
+        <canvas id="canvas-rubin" width="640" height="380"></canvas>
+        <div class="stage-hint">CLICK CANVAS TO INVERT POLARITY · MOVE CURSOR TO SHIFT FOCUS</div>
+      </div>
+      <div class="tweak-bar">
+        <label class="slider-wrap">
+          <span>Figure ⇄ Ground</span>
+          <input id="rubin-bias" type="range" min="-100" max="100" value="0" />
+        </label>
+        <div class="btn-group">
+          <button class="tbtn" id="rubin-invert">Invert Polarity</button>
+          <button class="tbtn" id="rubin-pulse">Bistable Pulse</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. The Nine-Dot "Think Outside the Box" Puzzle -->
+    <article id="ill-4" class="ill-card">
+      <div class="ill-head">
+        <div>
+          <span class="ill-num">04 · EDWARD DE BONO</span>
+          <h2>The Nine-Dot "Outside the Box"</h2>
+        </div>
+        <span class="ill-tag" id="dots-readout">0 / 9 DOTS · 4 LINES LEFT</span>
+      </div>
+      <p class="ill-desc">
+        Connect all 9 dots with <strong>4 continuous straight lines</strong> without lifting the pen. Everyone stays inside the invisible square — until they realize nothing stops you from drawing <strong>outside the box</strong>.
+      </p>
+      <div class="stage-box">
+        <canvas id="canvas-dots" width="640" height="380"></canvas>
+        <div class="stage-hint">CLICK POINTS TO DRAW 4 CONNECTED STRAIGHT LINES</div>
+      </div>
+      <div class="tweak-bar">
+        <div class="btn-group">
+          <button class="tbtn" id="dots-reset">Reset</button>
+          <button class="tbtn" id="dots-hint">Show Boundary Hint</button>
+          <button class="tbtn primary" id="dots-solve">Animate Solution ✦</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. Assumption Breakers: Shepard's Tables & Adelson Checker-Shadow -->
+    <article id="ill-5" class="ill-card">
+      <div class="ill-head">
+        <div>
+          <span class="ill-num">05 · COGNITIVE BIAS PROOFS</span>
+          <h2>Shepard's Tables &amp; Checker-Shadow</h2>
+        </div>
+        <span class="ill-tag" id="bias-readout">PROOF: 0%</span>
+      </div>
+      <p class="ill-desc" id="bias-desc">
+        Two tabletops that look completely different in proportion — drag <strong>Prove Identical</strong> to lift one tabletop onto the other and watch your eyes get tricked.
+      </p>
+      <div class="stage-box">
+        <canvas id="canvas-bias" width="640" height="380"></canvas>
+        <div class="stage-hint">DRAG THE PROOF SLIDER TO EXPOSE THE ASSUMPTION</div>
+      </div>
+      <div class="tweak-bar">
+        <label class="slider-wrap">
+          <span>Prove Identical</span>
+          <input id="bias-proof" type="range" min="0" max="100" value="0" />
+        </label>
+        <div class="btn-group">
+          <button class="tbtn active" data-bias-mode="shepard">Shepard Tables</button>
+          <button class="tbtn" data-bias-mode="checker">Checker-Shadow</button>
+          <button class="tbtn" id="bias-animate">Auto-Prove</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6. Kanizsa Illusory Contours -->
+    <article id="ill-6" class="ill-card">
+      <div class="ill-head">
+        <div>
+          <span class="ill-num">06 · GESTALT CLOSURE</span>
+          <h2>Kanizsa Illusory Contours</h2>
+        </div>
+        <span class="ill-tag" id="kan-readout">HALLUCINATED FORM: 100%</span>
+      </div>
+      <p class="ill-desc">
+        There is <strong>no square or triangle drawn</strong> in the center — only notched discs. Yet your brain invents a glowing floating shape until you rotate the discs by even 15°.
+      </p>
+      <div class="stage-box">
+        <canvas id="canvas-kanizsa" width="640" height="380"></canvas>
+        <div class="stage-hint">ROTATE INDUCERS TO MAKE THE PHANTOM SHAPE APPEAR &amp; VANISH</div>
+      </div>
+      <div class="tweak-bar">
+        <label class="slider-wrap">
+          <span>Notch Angle</span>
+          <input id="kan-angle" type="range" min="0" max="180" value="0" />
+        </label>
+        <div class="btn-group">
+          <button class="tbtn active" data-kan-shape="square">Square</button>
+          <button class="tbtn" data-kan-shape="triangle">Triangle</button>
+          <button class="tbtn" id="kan-outline">Check Pixels</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 7. Scanimation / Moire Barrier-Grid Illusion -->
+    <article id="ill-7" class="ill-card">
+      <div class="ill-head">
+        <div>
+          <span class="ill-num">07 · BARRIER-GRID OPTICS</span>
+          <h2>Moiré Scanimation</h2>
+        </div>
+        <span class="ill-tag" id="moire-readout">STATIC STRIPES → MOTION</span>
+      </div>
+      <p class="ill-desc">
+        Static vertical stripes look like barcode noise — slide the translucent black <strong>barrier grid</strong> across them and a hidden kinetic form comes alive optically with zero video.
+      </p>
+      <div class="stage-box">
+        <canvas id="canvas-moire" width="640" height="380"></canvas>
+        <div class="stage-hint">MOVE CURSOR HORIZONTALLY TO SLIDE THE BARRIER FILM</div>
+      </div>
+      <div class="tweak-bar">
+        <label class="slider-wrap">
+          <span>Grid Offset</span>
+          <input id="moire-pos" type="range" min="0" max="100" value="35" />
+        </label>
+        <div class="btn-group">
+          <button class="tbtn active" data-moire-mode="gear">Kinetic Gear</button>
+          <button class="tbtn" data-moire-mode="wave">Acoustic Wave</button>
+          <button class="tbtn" id="moire-auto">Auto-Glide</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 8. Impossible Penrose Triangle + Rebel Lateral Button -->
+    <article id="ill-8" class="ill-card">
+      <div class="ill-head">
+        <div>
+          <span class="ill-num">08 · ESCHER &amp; SUBVERSIVE UX</span>
+          <h2>Impossible Penrose &amp; Rebel UI</h2>
+        </div>
+        <span class="ill-tag" id="penrose-readout">PARADOX LOCKED</span>
+      </div>
+      <p class="ill-desc">
+        <strong>Left:</strong> A classic impossible Penrose triangle — shift the viewing angle to reveal the physical gap that breaks the paradox. <strong>Right:</strong> A button that dodges direct linear clicks. Think laterally to catch it!
+      </p>
+      <div class="stage-box split-stage">
+        <canvas id="canvas-penrose" width="380" height="380"></canvas>
+        <div class="rebel-zone" id="rebel-zone">
+          <span class="rebel-status" id="rebel-status">LINEAR APPROACH FAILS · THINK LATERALLY</span>
+          <button id="rebel-btn" class="rebel-btn" type="button">Catch Me</button>
+          <span class="rebel-clue">Hint: Keyboard Tab, or flip the rule below</span>
+        </div>
+      </div>
+      <div class="tweak-bar">
+        <label class="slider-wrap">
+          <span>Break Penrose</span>
+          <input id="pen-break" type="range" min="0" max="100" value="0" />
+        </label>
+        <div class="btn-group">
+          <button class="tbtn" id="pen-toggle">Reveal Gap</button>
+          <button class="tbtn" id="rebel-freeze">Flip Rule (Magnet)</button>
+          <button class="tbtn" id="rebel-reset">Reset UI</button>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="lab-footer">
+    <div class="container footer-inner">
+      <span>Lateral Thinking Illusion Lab · Built for Duwarakeswar D S</span>
+      <a href="index.html">← Return to Main Portfolio</a>
+    </div>
+  </footer>
+
+  <script src="js/guitar-audio.js"></script>
+  <script src="js/illusions.js"></script>
+</body>
+</html>
