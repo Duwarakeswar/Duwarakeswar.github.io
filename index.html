@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Duwarakeswar D S — Industrial &amp; Product Designer</title>
-<meta name="description" content="Interactive portfolio of Duwarakeswar D S — Mechanical Engineer turned Industrial &amp; Product Designer at IIT Kanpur. Hardware design, CMF, and 3D product films.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Duwarakeswar D S — Industrial &amp; Product Designer</title>
+  <meta name="description" content="Industrial and Product Designer at IIT Kanpur. Interactive physical hardware, CMF studies, lateral thinking, and 3D product films." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+
+<!-- Custom Inertia Cursor Follower -->
+<div id="cursor-ring" class="cursor-ring" aria-hidden="true">
+  <span id="cursor-label" class="cursor-label"></span>
+</div>
 
 <header class="site-header">
   <nav class="container nav-inner" aria-label="Primary">
@@ -18,7 +23,6 @@
     <div class="nav-links">
       <a href="#work">Work</a>
       <a href="#films">3D Films</a>
-      <a href="illusions.html">Illusion Lab</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
       <button id="sound-toggle" class="sound-pill" type="button" aria-pressed="false" title="Toggle soulful acoustic guitar soundscape">
@@ -32,190 +36,214 @@
 
 <main id="top">
 
-  <!-- ==================== HERO: OPTICAL REFRAME + ANAMORPHIC 3D STAGE ==================== -->
-  <section class="hero container" aria-labelledby="hero-name">
-    <div class="hero-grid">
-      <div>
-        <p class="hero-meta">Master of Design · IIT Kanpur · 2026 – 2028</p>
-        <h1 id="hero-name" class="hero-name">Duwarakeswar D&nbsp;S</h1>
+  <!-- ==================== HERO: LIVING FUKUDA SPOTLIGHT & CAST-SHADOW TYPOGRAPHY ==================== -->
+  <section id="hero-stage" class="hero-wrap" aria-labelledby="hero-name">
+    <!-- Subtle 9-dot registration motif (Gist of Illusion 4) -->
+    <div class="hero-reg-dots" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
 
-        <!-- Optical Dual-Perspective Refraction Bar -->
-        <div id="refract-bar" class="refract-wrap" title="Move cursor across to shift perspective">
-          <div class="refract-track">
-            <span class="refract-base">MECHANICAL ENGINEER · CONSTRAINT</span>
-            <span class="refract-reveal" aria-hidden="true">PRODUCT DESIGNER · OPPORTUNITY</span>
-            <span class="refract-glass" aria-hidden="true"></span>
-          </div>
-          <span class="refract-hint">SHIFT ⇄</span>
+    <div class="container hero-inner">
+      <p class="hero-meta">Master of Design · IIT Kanpur · Industrial &amp; Product Design</p>
+      <h1 id="hero-name" class="hero-name">Duwarakeswar D&nbsp;S</h1>
+
+      <!-- Optical Dual-Perspective Refraction Pill -->
+      <div id="refract-bar" class="refract-wrap" data-cursor="SHIFT" title="Move cursor across to refract perspective">
+        <div class="refract-track">
+          <span class="refract-base">MECHANICAL ENGINEER · CONSTRAINT</span>
+          <span class="refract-reveal" aria-hidden="true">PRODUCT DESIGNER · OPPORTUNITY</span>
+          <span class="refract-glass" aria-hidden="true"></span>
         </div>
+        <span class="refract-hint">SHIFT ⇄</span>
+      </div>
 
+      <div class="hero-bottom-row">
         <p class="hero-lead">
-          I design physical products by shifting the angle — combining mechanical engineering with lateral thinking to turn everyday friction into calm, tactile clarity.
+          I design physical products by <strong>shifting the angle of light</strong> — turning rigid engineering constraints into calm, tactile hardware and 3D product films.
         </p>
-
-        <div class="hero-actions">
-          <a class="link-primary" href="#work">Explore Interactive Work ↓</a>
-          <a class="link-primary" href="#films">Watch 3D Product Films ↓</a>
-          <a class="link-secondary" href="files/Duwarakeswar-DS-Resume.pdf" download="Duwarakeswar-DS-Resume.pdf">Download Resume</a>
+        <div class="hero-angle-meter" aria-hidden="true">
+          <span>LIGHT ANGLE</span>
+          <b id="hero-angle-val">0° · BALANCED</b>
         </div>
       </div>
 
-      <!-- ILLUSION 2 (HERO): Shigeo Fukuda Dual-Perspective Shadow Sculpture -->
-      <div class="ill-embed">
-        <div class="ill-embed-head">
-          <span class="ill-kicker">Lateral Perception · Dual-Perspective Shadow</span>
-          <span class="ill-tag" id="fukuda-readout">LIGHT 0° · ABSTRACT</span>
-        </div>
-        <div class="ill-stage">
-          <canvas id="canvas-fukuda" width="640" height="380"></canvas>
-          <div class="ill-hint">MOVE CURSOR TO AIM LIGHT · −45° GEAR ⇄ +45° GUITAR</div>
-        </div>
-        <p class="ill-caption">
-          <strong>Same object. Different angle of light.</strong> Shift the spotlight to see both sides of my practice — mechanical engineering (−45°) and musical intuition (+45°).
-        </p>
-        <div class="tweak-bar">
-          <label class="slider-wrap">
-            <span>Light</span>
-            <input id="fuk-angle" type="range" min="-60" max="60" value="0" />
-          </label>
-          <div class="btn-group">
-            <button class="tbtn" id="fuk-gear" type="button">−45° Gear</button>
-            <button class="tbtn" id="fuk-guitar" type="button">+45° Guitar</button>
-            <button class="tbtn" id="fuk-rays" type="button">Rays</button>
-          </div>
-        </div>
+      <div class="hero-actions">
+        <a class="link-primary" href="#work">Explore Interactive Work ↓</a>
+        <a class="link-primary" href="#films">Watch 3D Product Films ↓</a>
+        <a class="link-secondary" href="files/Duwarakeswar-DS-Resume.pdf" download="Duwarakeswar-DS-Resume.pdf">Download Resume</a>
       </div>
     </div>
   </section>
 
   <!-- Elastic Guitar-String Divider 1 -->
-  <div class="guitar-divider" data-string="0" data-theme="dark" title="Glide across or click to pluck acoustic string">
+  <div class="guitar-divider" data-string="0" data-theme="dark" data-cursor="PLUCK" title="Glide across or click to pluck acoustic string">
     <canvas></canvas>
     <span class="str-hint">♪ Pluck string</span>
   </div>
 
-  <!-- ==================== SELECTED WORK + SMART COOKER INTERACTIVE LAB ==================== -->
+  <!-- ==================== SELECTED WORK + CINEMATIC SMART COOKER STAGE ==================== -->
   <section id="work" class="section-work" aria-labelledby="work-h">
     <div class="container">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <h2 id="work-h">Selected Work</h2>
-        <span class="sec-sub">Interact directly with hardware, CMF &amp; internals</span>
+        <span class="sec-sub">Interactive Hardware · CMF · Tactile Ergonomics</span>
       </div>
 
-      <!-- ILLUSION 1 (WORK PRINCIPLE): Kokichi Sugihara Ambiguous 3D Cylinder -->
-      <div class="principle-band">
-        <div class="principle-copy">
-          <span class="ill-kicker">Lateral Principle 01 · Sugihara Ambiguous 3D Geometry</span>
-          <h3>One physical constraint.<br/>Two completely different forms.</h3>
-          <p>
-            Every industrial design project below begins by questioning the assumed geometry — turning a 26-button rigid box into a calm tactile appliance. Drag the 3D cylinder (or toggle <strong>Mirror Mode</strong>) to see one single surface read as both a <strong>circle</strong> and a <strong>square</strong>.
-          </p>
-          <div class="tweak-bar">
-            <label class="slider-wrap">
-              <span>Rotate</span>
-              <input id="sug-rot" type="range" min="0" max="360" value="0" />
-            </label>
-            <label class="slider-wrap">
-              <span>Tilt</span>
-              <input id="sug-tilt" type="range" min="28" max="88" value="45" />
-            </label>
-          </div>
-          <div class="btn-group" style="margin-top:12px;">
-            <button class="tbtn" id="sug-flip" type="button">Rotate 180° ⇄</button>
-            <button class="tbtn" id="sug-mirror" type="button">Mirror Mode</button>
-            <button class="tbtn" id="sug-auto" type="button">Auto-Spin</button>
-          </div>
-        </div>
-        <div class="ill-embed" style="background:var(--bg);padding:14px;">
-          <div class="ill-embed-head">
-            <span class="ill-kicker">Interactive 3D Surface</span>
-            <span class="ill-tag" id="sugihara-readout">VIEW: CIRCLE (0°)</span>
-          </div>
-          <div class="ill-stage">
-            <canvas id="canvas-sugihara" width="640" height="380"></canvas>
-            <div class="ill-hint">DRAG HORIZONTALLY TO ROTATE · TILT TO BREAK ILLUSION</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- FLAGSHIP INTERACTIVE LAB: SMART COOKER -->
-      <article class="flagship-lab">
-        <div class="lab-top">
+      <!-- CINEMATIC SMART COOKER FLAGSHIP STAGE -->
+      <article id="sc-flagship" class="sc-flagship reveal">
+        <div class="sc-top">
           <div>
-            <div class="lab-eyebrow">Flagship Case Study · Product Design · HMI · CMF · CGI</div>
-            <h3 class="lab-title">SMART COOKER <span>Electric Pressure Cooker</span></h3>
+            <div class="sc-eyebrow">Flagship Case Study · Product Design Studio · HMI · CMF · CGI</div>
+            <h3 class="sc-title">SMART COOKER <span>Electric Pressure Cooker</span></h3>
           </div>
-          <div class="lab-tabs" role="tablist" aria-label="Smart Cooker interactive modes">
-            <button class="lab-tab active" data-panel="panel-reframe" type="button">1 · Reframe</button>
-            <button class="lab-tab" data-panel="panel-xray" type="button">2 · X-Ray Lens</button>
-            <button class="lab-tab" data-panel="panel-cmf" type="button">3 · 8 CMF Editions</button>
-            <button class="lab-tab" data-panel="panel-explode" type="button">4 · Explode</button>
-          </div>
-        </div>
-
-        <!-- Mode 1: Conventional <-> Lateral Reframe -->
-        <div id="panel-reframe" class="lab-panel active">
-          <div id="reframe-box" class="reframe-box">
-            <img src="assets/interactive/sc_before.webp" alt="Baseline Wonderchef Nutri-Pot with 26 buttons">
-            <div class="reframe-after-wrap">
-              <img src="assets/interactive/sc_after.webp" alt="Redesigned Smart Cooker with 33.5 degree OLED and single knob">
-            </div>
-            <div class="reframe-divider"><div class="reframe-knob">⇄</div></div>
-            <span class="reframe-pill left">Conventional · 26 buttons &amp; blind heat</span>
-            <span class="reframe-pill right">Lateral · 1 knob · 33.5° OLED · 5 sensors</span>
-          </div>
-          <div class="reframe-controls">
-            <div class="reframe-toggle-group">
-              <button class="mini-btn" data-reframe-preset="100" type="button">Conventional</button>
-              <button class="mini-btn active" data-reframe-preset="48" type="button">Split View</button>
-              <button class="mini-btn" data-reframe-preset="0" type="button">Lateral Redesign</button>
-            </div>
-            <span class="sec-sub">Drag across image to compare baseline vs. redesign</span>
+          <div class="sc-tabs" role="tablist" aria-label="Smart Cooker interactive modes">
+            <button class="sc-tab active" data-panel="panel-reframe" type="button">1 · Reframe</button>
+            <button class="sc-tab" data-panel="panel-xray" type="button">2 · X-Ray</button>
+            <button class="sc-tab" data-panel="panel-cmf" type="button">3 · 8 CMF</button>
+            <button class="sc-tab" data-panel="panel-explode" type="button">4 · Explode</button>
           </div>
         </div>
 
-        <!-- Mode 2: X-Ray Lens Cursor -->
-        <div id="panel-xray" class="lab-panel">
-          <div class="xray-stage" data-xray data-radius="124">
-            <img src="assets/interactive/sc_surface.webp" alt="Smart Cooker exterior touchpoints">
-            <img class="xray-under" src="assets/interactive/sc_xray_sensors.webp" alt="Smart Cooker 5 hidden internal sensors">
-            <div class="xray-ring"></div>
-            <span class="xray-badge">X-RAY LENS · Hover or click to reveal the 5 hidden sensors inside</span>
-          </div>
-        </div>
+        <div class="sc-stage-deck">
 
-        <!-- Mode 3: Live 8-Colorway CMF Switcher -->
-        <div id="panel-cmf" class="lab-panel">
-          <div class="cmf-grid">
-            <div class="cmf-stage">
-              <img id="cmf-preview-img" src="assets/interactive/colorways/01_cream.webp" alt="Smart Cooker Ceramic Cream edition">
+          <!-- MODE 1: SPRING-DAMPED LASER REFRAME + LIVE MORPHING TELEMETRY -->
+          <div id="panel-reframe" class="sc-panel active">
+            <div class="tilt-frame" data-tilt>
+              <div id="reframe-box" class="reframe-box" data-cursor="DRAG">
+                <img src="assets/interactive/sc_before.webp" alt="Baseline Wonderchef Nutri-Pot with 26 buttons" />
+                <div class="reframe-after-wrap">
+                  <img src="assets/interactive/sc_after.webp" alt="Redesigned Smart Cooker with 33.5 degree OLED and single knob" />
+                </div>
+                <div class="reframe-divider"><div class="reframe-knob">⇄</div></div>
+                <span class="reframe-pill left">Conventional · 26 buttons &amp; blind heat</span>
+                <span class="reframe-pill right">Lateral · 1 knob · 33.5° OLED · 5 sensors</span>
+              </div>
             </div>
-            <div>
-              <div class="lab-eyebrow" id="cmf-active-name">Ceramic Cream · Signature Edition</div>
-              <div class="cmf-swatches">
-                <button class="swatch-btn active" type="button" data-src="assets/interactive/colorways/01_cream.webp" data-name="Ceramic Cream · Signature Edition"><span class="swatch-chip" style="background:#ece2d2"></span><span><span class="swatch-name">Ceramic Cream</span><span class="swatch-tone">Satin Clearcoat</span></span></button>
-                <button class="swatch-btn" type="button" data-src="assets/interactive/colorways/02_sage.webp" data-name="Sage Eucalyptus · Botanical Edition"><span class="swatch-chip" style="background:#b8c8ba"></span><span><span class="swatch-name">Sage Eucalyptus</span><span class="swatch-tone">Glazed Ceramic</span></span></button>
-                <button class="swatch-btn" type="button" data-src="assets/interactive/colorways/03_mist.webp" data-name="Nordic Mist · Cool Slate"><span class="swatch-chip" style="background:#b2c2d2"></span><span><span class="swatch-name">Nordic Mist</span><span class="swatch-tone">Soft Enamel</span></span></button>
-                <button class="swatch-btn" type="button" data-src="assets/interactive/colorways/04_sand.webp" data-name="Warm Sand · Stone Linen"><span class="swatch-chip" style="background:#d6ccbc"></span><span><span class="swatch-name">Warm Sand</span><span class="swatch-tone">Matte Stone</span></span></button>
-                <button class="swatch-btn" type="button" data-src="assets/interactive/colorways/05_obsidian.webp" data-name="Obsidian Matte · Architectural Edition"><span class="swatch-chip" style="background:#26282c"></span><span><span class="swatch-name">Obsidian Matte</span><span class="swatch-tone">Charcoal Satin</span></span></button>
-                <button class="swatch-btn" type="button" data-src="assets/interactive/colorways/06_terracotta.webp" data-name="Terracotta Clay · Baked Earth"><span class="swatch-chip" style="background:#c46244"></span><span><span class="swatch-name">Terracotta Clay</span><span class="swatch-tone">Warm Glaze</span></span></button>
-                <button class="swatch-btn" type="button" data-src="assets/interactive/colorways/07_porcelain.webp" data-name="Pure Porcelain · Studio White"><span class="swatch-chip" style="background:#f2f2f0"></span><span><span class="swatch-name">Pure Porcelain</span><span class="swatch-tone">Gloss Ceramic</span></span></button>
-                <button class="swatch-btn" type="button" data-src="assets/interactive/colorways/08_olive.webp" data-name="Forest Olive · Heritage Edition"><span class="swatch-chip" style="background:#606c58"></span><span><span class="swatch-name">Forest Olive</span><span class="swatch-tone">Muted Satin</span></span></button>
+
+            <div class="reframe-metrics">
+              <div class="metric-pill">
+                <span class="metric-k">Interface</span>
+                <span id="m-interface" class="metric-v">26 Buttons → 1 Tactile Dial</span>
+              </div>
+              <div class="metric-pill">
+                <span class="metric-k">Readability</span>
+                <span id="m-display" class="metric-v">Flat 7-Seg → 33.5° Anti-Glare OLED</span>
+              </div>
+              <div class="metric-pill">
+                <span class="metric-k">Intelligence</span>
+                <span id="m-sensing" class="metric-v">Blind Timer → 5 Active Sensors</span>
+              </div>
+            </div>
+
+            <div class="reframe-controls">
+              <div class="reframe-toggle-group">
+                <button class="mini-btn" data-reframe-preset="100" type="button">Conventional</button>
+                <button class="mini-btn active" data-reframe-preset="48" type="button">Split View</button>
+                <button class="mini-btn" data-reframe-preset="0" type="button">Lateral Redesign</button>
+              </div>
+              <span class="sec-sub">Sweep smoothly across frame to compare</span>
+            </div>
+          </div>
+
+          <!-- MODE 2: X-RAY OPTICAL LOUPE WITH LIVE SENSOR PINS -->
+          <div id="panel-xray" class="sc-panel">
+            <div class="tilt-frame" data-tilt>
+              <div id="sc-xray" class="xray-stage" data-xray data-radius="124" data-cursor="X-RAY">
+                <img src="assets/interactive/sc_surface.webp" alt="Smart Cooker exterior surface" />
+                <img class="xray-under" src="assets/interactive/sc_xray_sensors.webp" alt="Internal sensor architecture of Smart Cooker" />
+                <div class="xray-ring"></div>
+
+                <!-- 5 Real Sensor Telemetry Pins (illuminate when loupe sweeps nearby!) -->
+                <span class="xray-pin" style="left:48%;top:19%;" data-px="48" data-py="19">1 · Steam Vent Actuator</span>
+                <span class="xray-pin" style="left:60%;top:31%;" data-px="60" data-py="31">2 · Lid-Lock Hall Sensor</span>
+                <span class="xray-pin" style="left:36%;top:48%;" data-px="36" data-py="48">3 · NTC Thermal Probe</span>
+                <span class="xray-pin" style="left:64%;top:62%;" data-px="64" data-py="62">4 · Pressure Transducer</span>
+                <span class="xray-pin" style="left:49%;top:79%;" data-px="49" data-py="79">5 · Induction Coil Base</span>
+
+                <span class="xray-badge">OPTICAL LOUPE · SWEEP TO REVEAL 5 INTERNAL SENSORS</span>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Mode 4: Gravity-Free Exploded Scrubber -->
-        <div id="panel-explode" class="lab-panel">
-          <div id="explode-stage" class="explode-stage" title="Drag horizontally or use slider to explode">
-            <img id="explode-img" src="assets/interactive/explode/f_01.webp" alt="Smart Cooker interactive exploded assembly">
+          <!-- MODE 3: 8-COLORWAY LIQUID RADIAL IRIS TRANSITION -->
+          <div id="panel-cmf" class="sc-panel">
+            <div class="cmf-grid">
+              <div class="tilt-frame" data-tilt>
+                <div id="cmf-stage" class="cmf-stage">
+                  <div class="cmf-layer">
+                    <img id="cmf-base-img" src="assets/interactive/colorways/01_cream.webp" alt="Smart Cooker Ceramic Cream colorway" />
+                  </div>
+                  <div id="cmf-incoming-layer" class="cmf-layer incoming">
+                    <img id="cmf-incoming-img" src="assets/interactive/colorways/01_cream.webp" alt="" />
+                  </div>
+                  <span id="cmf-stage-tag" class="cmf-stage-tag">01 · CERAMIC CREAM · MATTE MINERAL</span>
+                </div>
+              </div>
+
+              <div>
+                <div style="margin-bottom:16px;">
+                  <div class="sec-sub">Active Edition</div>
+                  <div id="cmf-active-name" style="font-size:26px;font-weight:700;letter-spacing:-0.025em;margin-top:4px;">Ceramic Cream</div>
+                </div>
+                <div class="cmf-swatches" role="list">
+                  <button class="swatch-btn active" type="button" data-num="01" data-name="Ceramic Cream" data-tone="Matte Mineral" data-halo="rgba(232,216,195,0.18)" data-src="assets/interactive/colorways/01_cream.webp">
+                    <span class="swatch-chip" style="background:#f3e6d6"></span>
+                    <span><span class="swatch-name">Ceramic Cream</span><span class="swatch-tone">Matte Mineral</span></span>
+                  </button>
+                  <button class="swatch-btn" type="button" data-num="02" data-name="Sage Mist" data-tone="Soft Botanical" data-halo="rgba(167,187,168,0.20)" data-src="assets/interactive/colorways/02_sage.webp">
+                    <span class="swatch-chip" style="background:#b7c9b8"></span>
+                    <span><span class="swatch-name">Sage Mist</span><span class="swatch-tone">Soft Botanical</span></span>
+                  </button>
+                  <button class="swatch-btn" type="button" data-num="03" data-name="Cloud Slate" data-tone="Cool Neutral" data-halo="rgba(148,176,204,0.20)" data-src="assets/interactive/colorways/03_mist.webp">
+                    <span class="swatch-chip" style="background:#c5d0db"></span>
+                    <span><span class="swatch-name">Cloud Slate</span><span class="swatch-tone">Cool Neutral</span></span>
+                  </button>
+                  <button class="swatch-btn" type="button" data-num="04" data-name="Warm Sand" data-tone="Earth Stone" data-halo="rgba(216,194,163,0.18)" data-src="assets/interactive/colorways/04_sand.webp">
+                    <span class="swatch-chip" style="background:#dfd1be"></span>
+                    <span><span class="swatch-name">Warm Sand</span><span class="swatch-tone">Earth Stone</span></span>
+                  </button>
+                  <button class="swatch-btn" type="button" data-num="05" data-name="Obsidian Matte" data-tone="Graphite Anodised" data-halo="rgba(111,163,199,0.16)" data-src="assets/interactive/colorways/05_obsidian.webp">
+                    <span class="swatch-chip" style="background:#26292e"></span>
+                    <span><span class="swatch-name">Obsidian Matte</span><span class="swatch-tone">Graphite Anodised</span></span>
+                  </button>
+                  <button class="swatch-btn" type="button" data-num="06" data-name="Terracotta Clay" data-tone="Kiln Glaze" data-halo="rgba(217,109,75,0.22)" data-src="assets/interactive/colorways/06_terracotta.webp">
+                    <span class="swatch-chip" style="background:#c97358"></span>
+                    <span><span class="swatch-name">Terracotta Clay</span><span class="swatch-tone">Kiln Glaze</span></span>
+                  </button>
+                  <button class="swatch-btn" type="button" data-num="07" data-name="Porcelain White" data-tone="Studio Pure" data-halo="rgba(237,234,226,0.16)" data-src="assets/interactive/colorways/07_porcelain.webp">
+                    <span class="swatch-chip" style="background:#eceae4"></span>
+                    <span><span class="swatch-name">Porcelain White</span><span class="swatch-tone">Studio Pure</span></span>
+                  </button>
+                  <button class="swatch-btn" type="button" data-num="08" data-name="Olive Brass" data-tone="Heritage Utility" data-halo="rgba(145,152,102,0.20)" data-src="assets/interactive/colorways/08_olive.webp">
+                    <span class="swatch-chip" style="background:#7a7f58"></span>
+                    <span><span class="swatch-name">Olive Brass</span><span class="swatch-tone">Heritage Utility</span></span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="explode-hud">
-            <span>ASSEMBLED</span>
-            <input id="explode-range" type="range" min="1" max="36" value="1" aria-label="Scrub exploded view">
-            <span id="explode-pct">0% EXPLODED</span>
+
+          <!-- MODE 4: SPRING-DAMPED 36-FRAME EXPLODED CHOREOGRAPHY -->
+          <div id="panel-explode" class="sc-panel">
+            <div id="explode-stage" class="explode-stage" data-cursor="SCRUB" title="Drag horizontally to scrub exploded assembly">
+              <img id="explode-img" src="assets/interactive/explode/f_01.webp" alt="Smart Cooker interactive exploded assembly" />
+              <!-- Floating Sub-Assembly Callouts (appear progressively as explosion unfolds!) -->
+              <span class="exp-callout" data-min="28" style="left:65%;top:15%;"><b>1</b>Steam Release Valve</span>
+              <span class="exp-callout" data-min="42" style="left:30%;top:28%;"><b>2</b>Locking Lid &amp; Silicone Seal</span>
+              <span class="exp-callout" data-min="56" style="left:70%;top:44%;"><b>3</b>PTFE-Free Ceramic Inner Pot</span>
+              <span class="exp-callout" data-min="70" style="left:28%;top:64%;"><b>4</b>33.5° Anti-Glare OLED Fascia</span>
+              <span class="exp-callout" data-min="82" style="left:68%;top:79%;"><b>5</b>Single Tactile Rotary Dial</span>
+            </div>
+            <div class="explode-hud">
+              <span>ASSEMBLED</span>
+              <input id="explode-range" type="range" min="1" max="36" value="1" aria-label="Exploded view frame" />
+              <span id="explode-pct">0% EXPLODED</span>
+              <button id="explode-play" class="mini-btn" type="button">Auto-Explode ▶</button>
+            </div>
           </div>
+
         </div>
 
         <div class="lab-footer">
@@ -226,100 +254,79 @@
         </div>
       </article>
 
-      <!-- SECONDARY PROJECTS: RUGGED (WITH X-RAY SKETCH LENS) & THE LAST LOGIN -->
+      <!-- SECONDARY 2-UP PROJECTS -->
       <div class="work-grid">
-        <article class="project-card">
-          <div class="card-xray" data-xray data-radius="96" title="Move cursor across to X-Ray into 21 hand sketches">
-            <img src="assets/work/rg-1.jpg" alt="RUGGED Mosquito Repellent Vaporizer finished CMF render">
-            <img class="xray-under" src="assets/work/rg-5.jpg" alt="21 hand sketches exploring layered rugged forms">
-            <div class="xray-ring"></div>
-            <span class="xray-badge">X-RAY · Hover to reveal 21 hand sketches</span>
+        <!-- RUGGED with X-Ray Lens -->
+        <article class="project-card reveal">
+          <div class="project-media-wrap">
+            <div class="xray-stage" data-xray data-radius="106" data-cursor="X-RAY">
+              <img src="assets/work/rg-1.jpg" alt="RUGGED Mosquito Repellent Vaporizer 3D render" />
+              <img class="xray-under" src="assets/work/rg-2.jpg" alt="21 hand ideation sketches behind RUGGED" />
+              <div class="xray-ring"></div>
+              <span class="xray-badge">X-RAY · Sweep to reveal 21 hand sketches</span>
+            </div>
           </div>
-          <div class="card-tag">Industrial design — CMF · Form</div>
-          <h3>RUGGED <span>Mosquito Repellent Vaporizer</span></h3>
-          <p>Reframed from soft bedroom plastic to outdoor gear for camps, farms, and verandas — with in-mould hammertone texture and stepped geological strata.</p>
-          <div class="card-meta">Coursework · Rhino · Blender</div>
-          <a class="link-primary" href="files/RUGGED-Portfolio.pdf" target="_blank" rel="noopener">View Project PDF ↗</a>
+          <div>
+            <div class="project-kicker">Industrial Design · CMF · Form</div>
+            <h3 class="project-title">RUGGED <span>Mosquito Repellent Vaporizer</span></h3>
+          </div>
+          <p class="project-desc">Reframed from soft bedroom plastic to outdoor gear for camps, farms, and verandas — with in-mould hammertone texture and stepped geological strata.</p>
+          <div class="project-meta">Product Design Studio · Rhino · Blender</div>
+          <a class="project-link" href="files/RUGGED-Portfolio.pdf" target="_blank" rel="noopener">View Project PDF ↗</a>
         </article>
 
-        <article class="project-card">
-          <figure class="carousel" data-carousel role="group" aria-roledescription="carousel" aria-label="The Last Login project images">
-            <div class="track">
-              <img src="assets/work/ll-1.jpg" alt="The Last Login exhibition booth CRT monitor" width="1400" height="933">
-              <img src="assets/work/ll-2.jpg" alt="Visitor playing with eye tracker" width="1400" height="933" loading="lazy">
-              <img src="assets/work/ll-3.jpg" alt="In-game eye-tracking dust puzzle" width="1400" height="933" loading="lazy">
-              <img src="assets/work/ll-4.jpg" alt="Fuse box puzzle" width="1400" height="933" loading="lazy">
-              <img src="assets/work/ll-5.jpg" alt="Exhibition room setup" width="1400" height="933" loading="lazy">
+        <!-- THE LAST LOGIN Carousel -->
+        <article class="project-card reveal">
+          <div class="project-media-wrap">
+            <div class="carousel" data-carousel>
+              <div class="track">
+                <div class="slide"><img src="assets/work/ll-1.jpg" alt="The Last Login CRT monitor scene" loading="lazy" /></div>
+                <div class="slide"><img src="assets/work/ll-2.jpg" alt="The Last Login gameplay" loading="lazy" /></div>
+                <div class="slide"><img src="assets/work/ll-3.jpg" alt="The Last Login eye-tracking UI" loading="lazy" /></div>
+                <div class="slide"><img src="assets/work/ll-4.jpg" alt="The Last Login narrative screen" loading="lazy" /></div>
+                <div class="slide"><img src="assets/work/ll-5.jpg" alt="The Last Login desktop interface" loading="lazy" /></div>
+              </div>
+              <button class="cnav prev" type="button" aria-label="Previous slide">‹</button>
+              <button class="cnav next" type="button" aria-label="Next slide">›</button>
+              <div class="dots" role="tablist"></div>
             </div>
-            <button class="cnav prev" type="button" aria-label="Previous image">‹</button>
-            <button class="cnav next" type="button" aria-label="Next image">›</button>
-          </figure>
-          <div class="card-tag">Game design — Lateral Accessibility</div>
-          <h3>The Last Login</h3>
-          <p>Played entirely with the eyes — no keyboard, mouse, or controller. Built in Unity with a Tobii eye tracker, turning an accessibility constraint into the core storytelling mechanic.</p>
-          <div class="card-meta">Illuminati Games · Unity · Tobii Eye Tracking</div>
-          <a class="link-primary" href="files/The-Last-Login-Portfolio.pdf" target="_blank" rel="noopener">View Project PDF ↗</a>
+          </div>
+          <div>
+            <div class="project-kicker">Game Design · Lateral Accessibility</div>
+            <h3 class="project-title">The Last Login</h3>
+          </div>
+          <p class="project-desc">Played entirely with the eyes — no keyboard, mouse, or controller. Built in Unity with a Tobii eye tracker, turning an accessibility constraint into the core storytelling mechanic.</p>
+          <div class="project-meta">Illuminati Games · Unity · Tobii Eye Tracking</div>
+          <a class="project-link" href="files/The-Last-Login.pdf" target="_blank" rel="noopener">View Project PDF ↗</a>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Elastic Guitar-String Divider 2 (Dark Polarity Transition) -->
-  <div style="background:var(--dark-bg)">
-    <div class="guitar-divider" data-string="2" data-theme="dark" title="Pluck string">
+  <!-- Elastic Guitar-String Divider 2 -->
+  <div style="background:#05070a">
+    <div class="guitar-divider" data-string="2" data-theme="dark" data-cursor="PLUCK" title="Pluck string">
       <canvas></canvas>
       <span class="str-hint">♪ Entering Screening Room</span>
     </div>
   </div>
 
-  <!-- ==================== DEDICATED 3D PRODUCT FILMS PARTITION ==================== -->
+  <!-- ==================== 3D PRODUCT FILMS: MOIRE APERTURE SCREENING ROOM ==================== -->
   <section id="films" class="section-films" aria-labelledby="films-h">
     <div class="container">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <h2 id="films-h">3D Product Films</h2>
         <span class="sec-sub">Blender Cycles · Commercial Motion · Sound Design</span>
       </div>
-      <p class="films-intro">
+      <p class="films-intro reveal">
         Hover any frame to preview motion, or click to launch full-screen cinema playback with sound design (ambient guitar automatically softens while films play).
       </p>
 
-      <!-- ILLUSION 7 (3D FILMS BRIDGE): Moire Scanimation Barrier-Grid Optics -->
-      <div class="principle-band" style="background:var(--dark-surface);border-color:var(--dark-border);">
-        <div class="principle-copy">
-          <span class="ill-kicker">Lateral Principle 02 · Barrier-Grid Optical Motion</span>
-          <h3>Before 60 FPS Cinema:<br/>Motion hidden inside static lines.</h3>
-          <p>
-            Slide the slatted barrier film across these static vertical stripes — a <strong>spinning mechanical gear</strong> or <strong>vibrating acoustic wave</strong> comes alive optically with zero video frames. Then explore the full Blender Cycles product films below.
-          </p>
-          <div class="tweak-bar">
-            <label class="slider-wrap">
-              <span>Slide Film</span>
-              <input id="moire-pos" type="range" min="0" max="100" value="35" />
-            </label>
-          </div>
-          <div class="btn-group" style="margin-top:12px;">
-            <button class="tbtn active" data-moire-mode="gear" type="button">Kinetic Gear</button>
-            <button class="tbtn" data-moire-mode="wave" type="button">Acoustic Wave</button>
-            <button class="tbtn" id="moire-auto" type="button">Auto-Glide</button>
-          </div>
-        </div>
-        <div class="ill-embed" style="background:var(--dark-bg);padding:14px;">
-          <div class="ill-embed-head">
-            <span class="ill-kicker">Moiré Scanimation</span>
-            <span class="ill-tag" id="moire-readout">OPTICAL MOTION: SPINNING GEAR</span>
-          </div>
-          <div class="ill-stage">
-            <canvas id="canvas-moire" width="640" height="380"></canvas>
-            <div class="ill-hint">SWEEP CURSOR ACROSS STRIPES TO ANIMATE OPTICALLY</div>
-          </div>
-        </div>
-      </div>
-
       <div class="films-grid">
-        <article class="film-card" data-film-src="assets/films/smart-cooker-film.mp4" data-film-title="Smart Cooker — Exploded Product Film">
+        <article class="film-card reveal" data-cursor="PLAY" data-film-src="assets/films/smart-cooker-film.mp4" data-film-title="Smart Cooker — Exploded Product Film">
           <div class="film-media">
             <video muted loop playsinline preload="metadata" poster="assets/films/poster_smart_cooker.webp">
-              <source src="assets/films/smart-cooker-film.mp4" type="video/mp4">
+              <source src="assets/films/smart-cooker-film.mp4" type="video/mp4" />
             </video>
             <div class="film-play-badge" aria-label="Play Smart Cooker film">▶</div>
             <span class="film-dur">00:15 · SFX</span>
@@ -331,10 +338,10 @@
           </div>
         </article>
 
-        <article class="film-card" data-film-src="assets/films/electric-tiffin-film.mp4" data-film-title="Electric Tiffin — 3D Product Commercial">
+        <article class="film-card reveal" data-cursor="PLAY" data-film-src="assets/films/electric-tiffin-film.mp4" data-film-title="Electric Tiffin — 3D Product Commercial">
           <div class="film-media">
             <video muted loop playsinline preload="metadata" poster="assets/films/poster_electric_tiffin.webp">
-              <source src="assets/films/electric-tiffin-film.mp4" type="video/mp4">
+              <source src="assets/films/electric-tiffin-film.mp4" type="video/mp4" />
             </video>
             <div class="film-play-badge" aria-label="Play Electric Tiffin commercial">▶</div>
             <span class="film-dur">00:30 · 60 FPS</span>
@@ -346,10 +353,10 @@
           </div>
         </article>
 
-        <article class="film-card" data-film-src="assets/films/rugged-film.mp4" data-film-title="RUGGED — CMF &amp; Form Loop">
+        <article class="film-card reveal" data-cursor="PLAY" data-film-src="assets/films/rugged-film.mp4" data-film-title="RUGGED — CMF &amp; Form Loop">
           <div class="film-media">
             <video muted loop playsinline preload="metadata" poster="assets/films/poster_rugged.webp">
-              <source src="assets/films/rugged-film.mp4" type="video/mp4">
+              <source src="assets/films/rugged-film.mp4" type="video/mp4" />
             </video>
             <div class="film-play-badge" aria-label="Play RUGGED loop film">▶</div>
             <span class="film-dur">00:30 · CMF</span>
@@ -361,13 +368,13 @@
           </div>
         </article>
 
-        <article class="film-card">
+        <article class="film-card reveal" data-cursor="VIEW">
           <a href="https://www.behance.net/gallery/259002703/Handheld-Diagnostic-Instrument-3D-Product-Film" target="_blank" rel="noopener" style="display:block;color:inherit">
-            <div class="film-media" style="background:radial-gradient(circle at 35% 40%, #262c34 0%, #0b0d10 100%);display:grid;place-items:center;padding:32px;text-align:center;">
+            <div class="film-media" style="background:radial-gradient(circle at 35% 40%, #242b38 0%, #090b0f 100%);display:grid;place-items:center;padding:32px;text-align:center;">
               <div>
                 <div class="film-kicker" style="margin-bottom:10px;">MEDTECH · 29-PART CUTAWAY</div>
-                <div style="font-size:28px;font-weight:700;letter-spacing:-0.02em;color:#f3efe7;">Handheld Diagnostic Instrument</div>
-                <div style="margin-top:14px;font-family:var(--mono);font-size:12px;color:#e8864a;">Watch on Behance ↗</div>
+                <div style="font-size:26px;font-weight:700;letter-spacing:-0.02em;color:#edeae2;">Handheld Diagnostic Instrument</div>
+                <div style="margin-top:12px;font-family:var(--mono);font-size:11.5px;color:var(--accent);">Watch on Behance ↗</div>
               </div>
               <span class="film-dur">00:25 · BEHANCE</span>
             </div>
@@ -383,41 +390,41 @@
   </section>
 
   <!-- Elastic Guitar-String Divider 3 -->
-  <div class="guitar-divider" data-string="4" data-theme="dark" title="Pluck string">
+  <div class="guitar-divider" data-string="4" data-theme="dark" data-cursor="PLUCK" title="Pluck string">
     <canvas></canvas>
     <span class="str-hint">♪ Pluck string</span>
   </div>
 
   <!-- ==================== ABOUT + PLAYABLE 6-STRING GUITAR FRETBOARD ==================== -->
   <section id="about" class="section-about container" aria-labelledby="about-h">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <h2 id="about-h">About</h2>
       <span class="sec-sub">Engineering × Industrial Design × Music</span>
     </div>
 
     <div class="about-grid">
-      <img class="about-portrait" src="assets/portrait.jpeg" alt="Portrait of Duwarakeswar D S" loading="lazy">
-      <div class="about-copy">
+      <img class="about-portrait reveal" src="assets/portrait.jpeg" alt="Portrait of Duwarakeswar D S" loading="lazy" />
+      <div class="about-copy reveal">
         <p class="lead">I studied Mechanical Engineering, worked on process engineering for a biogas project, and moved into design to make products that are both functional and easy to use.</p>
         <p>After my B.E. at MIT, Anna University (2020 – 2024), I joined Enmas EPC Power Projects Ltd as a Graduate Engineer Trainee. Now pursuing my M.Des at IIT Kanpur, I start from real-world constraints, test early with people, and let engineering inform the form — from accessible interaction to tactile CMF and 3D product films.</p>
 
         <!-- Playable 6-String Guitar Fretboard -->
-        <div class="guitar-studio">
-          <div class="guitar-head">
+        <div class="guitar-box">
+          <div class="guitar-box-top">
             <div>
-              <div class="g-kicker">Off the Grid · Playable Acoustic Guitar</div>
-              <div class="g-note">Away from CAD, I play guitar — glide across the 6 strings below to strum a soulful chord.</div>
-            </div>
-            <div class="chord-bar">
-              <button class="chord-btn active" data-chord="Dmaj9" type="button">Dmaj9</button>
-              <button class="chord-btn" data-chord="Bm7" type="button">Bm7</button>
-              <button class="chord-btn" data-chord="Gmaj7" type="button">Gmaj7</button>
-              <button class="chord-btn" data-chord="Em9" type="button">Em9</button>
-              <button class="chord-btn" data-chord="Asus2" type="button">Asus2</button>
-              <button id="btn-strum" class="chord-btn" type="button" style="border-color:#e8864a;color:#e8864a;">Strum ♪</button>
+              <div class="guitar-box-kicker">Off the grid · Playable Acoustic Guitar</div>
+              <p class="guitar-box-sub">Away from CAD, I play guitar — glide across the 6 strings below to strum a soulful chord.</p>
             </div>
           </div>
-          <div id="guitar-fretboard" title="Glide cursor or touch across the 6 strings to play">
+          <div class="chord-row" role="group" aria-label="Select guitar chord">
+            <button class="chord-btn active" data-chord="Dmaj9" type="button">Dmaj9</button>
+            <button class="chord-btn" data-chord="Bm7" type="button">Bm7</button>
+            <button class="chord-btn" data-chord="Gmaj7" type="button">Gmaj7</button>
+            <button class="chord-btn" data-chord="Em9" type="button">Em9</button>
+            <button class="chord-btn" data-chord="Asus2" type="button">Asus2</button>
+            <button class="chord-btn" id="btn-strum" type="button" style="border-color:var(--accent);color:var(--accent);">Strum ♪</button>
+          </div>
+          <div id="guitar-fretboard" data-cursor="STRUM" title="Glide vertically across strings to strum">
             <canvas></canvas>
           </div>
         </div>
@@ -425,58 +432,44 @@
     </div>
   </section>
 
-  <!-- ==================== SKILLS ==================== -->
-  <section id="skills" class="section-skills container" aria-labelledby="skills-h">
-    <div class="sec-head">
+  <!-- ==================== CAPABILITIES ==================== -->
+  <section class="section-skills container" aria-labelledby="skills-h">
+    <div class="sec-head reveal">
       <h2 id="skills-h">Capabilities</h2>
-      <span class="sec-sub">From concept sketch to photoreal film</span>
+      <span class="sec-sub">From Concept Sketch to Photoreal Film</span>
     </div>
-    <div class="skills-grid">
+    <div class="skills-grid reveal">
       <div class="skill-col">
         <h3>Product &amp; Industrial Design</h3>
-        <p>Lateral problem framing<br>Form exploration &amp; sketching<br>Ergonomics &amp; HMI<br>CMF (Colour, Material, Finish)<br>DFM &amp; serviceability</p>
+        <p>Lateral problem framing<br/>Form exploration &amp; sketching<br/>Ergonomics &amp; HMI<br/>CMF (Colour, Material, Finish)<br/>DFM &amp; serviceability</p>
       </div>
       <div class="skill-col">
         <h3>Design Research</h3>
-        <p>In-use cooking &amp; field studies<br>User interviews &amp; synthesis<br>Market &amp; trend benchmarking<br>Rapid prototyping &amp; testing</p>
+        <p>In-use cooking &amp; field studies<br/>User interviews &amp; synthesis<br/>Market &amp; trend benchmarking<br/>Rapid prototyping &amp; testing</p>
       </div>
       <div class="skill-col">
         <h3>CAD &amp; 3D Visualisation</h3>
-        <p>Rhino 8 · SolidWorks · AutoCAD<br>Blender 5.2 (Cycles OptiX)<br>Exploded animations &amp; 3D films<br>Pantone-ready CMF renders</p>
+        <p>Rhino 8 · SolidWorks · AutoCAD<br/>Blender 5.2 (Cycles OptiX)<br/>Exploded animations &amp; 3D films<br/>Pantone-ready CMF renders</p>
       </div>
     </div>
   </section>
 
-  <!-- ==================== CONTACT + ILLUSION 4 (NINE-DOT FINALE) ==================== -->
+  <!-- ==================== CONTACT: "OUTSIDE THE BOX" ARCHITECTURAL FRAME ==================== -->
   <section id="contact" class="section-contact" aria-labelledby="contact-h">
-    <div class="container contact-grid">
-      <div>
-        <h2 id="contact-h">Let’s talk.</h2>
-        <p style="margin:20px 0 0;font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:var(--muted);max-width:42ch;">
-          Open to full-time Industrial &amp; Product Design roles and freelance 3D product films. Before you go — can you connect all 9 dots in 4 straight lines?
-        </p>
-        <div class="contact-links">
-          <a href="mailto:dookiamudha002@gmail.com">dookiamudha002@gmail.com</a>
-          <a href="https://www.behance.net/duwaraksekar" target="_blank" rel="noopener">Behance ↗</a>
-          <a href="https://www.linkedin.com/in/duwarakeswar-d-s-87b212214" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <div class="container">
+      <div id="outside-frame" class="outside-frame reveal">
+        <span class="outside-tag" id="outside-tag">Think Outside the Frame</span>
+        <div>
+          <h2 id="contact-h">Let’s talk.</h2>
         </div>
-      </div>
-
-      <!-- ILLUSION 4 (CONTACT FINALE): Edward de Bono Nine-Dot "Outside the Box" -->
-      <div class="ill-embed">
-        <div class="ill-embed-head">
-          <span class="ill-kicker">Lateral Finale · Think Outside the Box</span>
-          <span class="ill-tag" id="dots-readout">0 / 9 DOTS · 4 LINES LEFT</span>
-        </div>
-        <div class="ill-stage">
-          <canvas id="canvas-dots" width="640" height="380"></canvas>
-          <div class="ill-hint">CLICK TO DRAW 4 CONNECTED LINES · EXTEND PAST THE BOX</div>
-        </div>
-        <div class="tweak-bar">
-          <div class="btn-group">
-            <button class="tbtn" id="dots-reset" type="button">Reset</button>
-            <button class="tbtn" id="dots-hint" type="button">Show Boundary Hint</button>
-            <button class="tbtn primary" id="dots-solve" type="button">Animate Solution ✦</button>
+        <div>
+          <p style="margin:0;font-size:clamp(18px,1.7vw,22px);line-height:1.48;color:var(--muted);max-width:44ch;">
+            Open to full-time Industrial &amp; Product Design roles and freelance 3D product films. If you enjoyed shifting perspective through the work, let’s build something together.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:dookiamudha002@gmail.com">dookiamudha002@gmail.com</a>
+            <a href="https://www.behance.net/duwaraksekar" target="_blank" rel="noopener">Behance ↗</a>
+            <a href="https://www.linkedin.com/in/duwarakeswar-d-s-87b212214" target="_blank" rel="noopener">LinkedIn ↗</a>
           </div>
         </div>
       </div>
@@ -510,6 +503,5 @@
 
 <script src="js/guitar-audio.js"></script>
 <script src="js/interactions.js"></script>
-<script src="js/illusions.js"></script>
 </body>
 </html>
