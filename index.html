@@ -37,7 +37,7 @@
     <div class="hero-grid">
       <div>
         <p class="hero-meta">Master of Design · IIT Kanpur · 2026 – 2028</p>
-        <h1 id="hero-name" class="hero-name">Duwarakeswar D S</h1>
+        <h1 id="hero-name" class="hero-name">Duwarakeswar D&nbsp;S</h1>
 
         <!-- Optical Dual-Perspective Refraction Bar -->
         <div id="refract-bar" class="refract-wrap" title="Move cursor across to shift perspective">
@@ -59,11 +59,37 @@
           <a class="link-secondary" href="files/Duwarakeswar-DS-Resume.pdf" download="Duwarakeswar-DS-Resume.pdf">Download Resume</a>
         </div>
       </div>
+
+      <!-- ILLUSION 2 (HERO): Shigeo Fukuda Dual-Perspective Shadow Sculpture -->
+      <div class="ill-embed">
+        <div class="ill-embed-head">
+          <span class="ill-kicker">Lateral Perception · Dual-Perspective Shadow</span>
+          <span class="ill-tag" id="fukuda-readout">LIGHT 0° · ABSTRACT</span>
+        </div>
+        <div class="ill-stage">
+          <canvas id="canvas-fukuda" width="640" height="380"></canvas>
+          <div class="ill-hint">MOVE CURSOR TO AIM LIGHT · −45° GEAR ⇄ +45° GUITAR</div>
+        </div>
+        <p class="ill-caption">
+          <strong>Same object. Different angle of light.</strong> Shift the spotlight to see both sides of my practice — mechanical engineering (−45°) and musical intuition (+45°).
+        </p>
+        <div class="tweak-bar">
+          <label class="slider-wrap">
+            <span>Light</span>
+            <input id="fuk-angle" type="range" min="-60" max="60" value="0" />
+          </label>
+          <div class="btn-group">
+            <button class="tbtn" id="fuk-gear" type="button">−45° Gear</button>
+            <button class="tbtn" id="fuk-guitar" type="button">+45° Guitar</button>
+            <button class="tbtn" id="fuk-rays" type="button">Rays</button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Elastic Guitar-String Divider 1 -->
-  <div class="guitar-divider" data-string="0" title="Glide across or click to pluck acoustic string">
+  <div class="guitar-divider" data-string="0" data-theme="dark" title="Glide across or click to pluck acoustic string">
     <canvas></canvas>
     <span class="str-hint">♪ Pluck string</span>
   </div>
@@ -74,6 +100,42 @@
       <div class="sec-head">
         <h2 id="work-h">Selected Work</h2>
         <span class="sec-sub">Interact directly with hardware, CMF &amp; internals</span>
+      </div>
+
+      <!-- ILLUSION 1 (WORK PRINCIPLE): Kokichi Sugihara Ambiguous 3D Cylinder -->
+      <div class="principle-band">
+        <div class="principle-copy">
+          <span class="ill-kicker">Lateral Principle 01 · Sugihara Ambiguous 3D Geometry</span>
+          <h3>One physical constraint.<br/>Two completely different forms.</h3>
+          <p>
+            Every industrial design project below begins by questioning the assumed geometry — turning a 26-button rigid box into a calm tactile appliance. Drag the 3D cylinder (or toggle <strong>Mirror Mode</strong>) to see one single surface read as both a <strong>circle</strong> and a <strong>square</strong>.
+          </p>
+          <div class="tweak-bar">
+            <label class="slider-wrap">
+              <span>Rotate</span>
+              <input id="sug-rot" type="range" min="0" max="360" value="0" />
+            </label>
+            <label class="slider-wrap">
+              <span>Tilt</span>
+              <input id="sug-tilt" type="range" min="28" max="88" value="45" />
+            </label>
+          </div>
+          <div class="btn-group" style="margin-top:12px;">
+            <button class="tbtn" id="sug-flip" type="button">Rotate 180° ⇄</button>
+            <button class="tbtn" id="sug-mirror" type="button">Mirror Mode</button>
+            <button class="tbtn" id="sug-auto" type="button">Auto-Spin</button>
+          </div>
+        </div>
+        <div class="ill-embed" style="background:var(--bg);padding:14px;">
+          <div class="ill-embed-head">
+            <span class="ill-kicker">Interactive 3D Surface</span>
+            <span class="ill-tag" id="sugihara-readout">VIEW: CIRCLE (0°)</span>
+          </div>
+          <div class="ill-stage">
+            <canvas id="canvas-sugihara" width="640" height="380"></canvas>
+            <div class="ill-hint">DRAG HORIZONTALLY TO ROTATE · TILT TO BREAK ILLUSION</div>
+          </div>
+        </div>
       </div>
 
       <!-- FLAGSHIP INTERACTIVE LAB: SMART COOKER -->
@@ -221,6 +283,38 @@
         Hover any frame to preview motion, or click to launch full-screen cinema playback with sound design (ambient guitar automatically softens while films play).
       </p>
 
+      <!-- ILLUSION 7 (3D FILMS BRIDGE): Moire Scanimation Barrier-Grid Optics -->
+      <div class="principle-band" style="background:var(--dark-surface);border-color:var(--dark-border);">
+        <div class="principle-copy">
+          <span class="ill-kicker">Lateral Principle 02 · Barrier-Grid Optical Motion</span>
+          <h3>Before 60 FPS Cinema:<br/>Motion hidden inside static lines.</h3>
+          <p>
+            Slide the slatted barrier film across these static vertical stripes — a <strong>spinning mechanical gear</strong> or <strong>vibrating acoustic wave</strong> comes alive optically with zero video frames. Then explore the full Blender Cycles product films below.
+          </p>
+          <div class="tweak-bar">
+            <label class="slider-wrap">
+              <span>Slide Film</span>
+              <input id="moire-pos" type="range" min="0" max="100" value="35" />
+            </label>
+          </div>
+          <div class="btn-group" style="margin-top:12px;">
+            <button class="tbtn active" data-moire-mode="gear" type="button">Kinetic Gear</button>
+            <button class="tbtn" data-moire-mode="wave" type="button">Acoustic Wave</button>
+            <button class="tbtn" id="moire-auto" type="button">Auto-Glide</button>
+          </div>
+        </div>
+        <div class="ill-embed" style="background:var(--dark-bg);padding:14px;">
+          <div class="ill-embed-head">
+            <span class="ill-kicker">Moiré Scanimation</span>
+            <span class="ill-tag" id="moire-readout">OPTICAL MOTION: SPINNING GEAR</span>
+          </div>
+          <div class="ill-stage">
+            <canvas id="canvas-moire" width="640" height="380"></canvas>
+            <div class="ill-hint">SWEEP CURSOR ACROSS STRIPES TO ANIMATE OPTICALLY</div>
+          </div>
+        </div>
+      </div>
+
       <div class="films-grid">
         <article class="film-card" data-film-src="assets/films/smart-cooker-film.mp4" data-film-title="Smart Cooker — Exploded Product Film">
           <div class="film-media">
@@ -289,7 +383,7 @@
   </section>
 
   <!-- Elastic Guitar-String Divider 3 -->
-  <div class="guitar-divider" data-string="4" title="Pluck string">
+  <div class="guitar-divider" data-string="4" data-theme="dark" title="Pluck string">
     <canvas></canvas>
     <span class="str-hint">♪ Pluck string</span>
   </div>
@@ -353,18 +447,37 @@
     </div>
   </section>
 
-  <!-- ==================== CONTACT ==================== -->
+  <!-- ==================== CONTACT + ILLUSION 4 (NINE-DOT FINALE) ==================== -->
   <section id="contact" class="section-contact" aria-labelledby="contact-h">
     <div class="container contact-grid">
-      <h2 id="contact-h">Let’s talk.</h2>
       <div>
-        <p style="margin:0;font-size:clamp(18px,1.8vw,23px);line-height:1.45;max-width:46ch;">
-          Open to full-time Industrial &amp; Product Design roles and freelance 3D product films. If you enjoyed exploring the work, let’s build something together.
+        <h2 id="contact-h">Let’s talk.</h2>
+        <p style="margin:20px 0 0;font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:var(--muted);max-width:42ch;">
+          Open to full-time Industrial &amp; Product Design roles and freelance 3D product films. Before you go — can you connect all 9 dots in 4 straight lines?
         </p>
         <div class="contact-links">
           <a href="mailto:dookiamudha002@gmail.com">dookiamudha002@gmail.com</a>
           <a href="https://www.behance.net/duwaraksekar" target="_blank" rel="noopener">Behance ↗</a>
           <a href="https://www.linkedin.com/in/duwarakeswar-d-s-87b212214" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+
+      <!-- ILLUSION 4 (CONTACT FINALE): Edward de Bono Nine-Dot "Outside the Box" -->
+      <div class="ill-embed">
+        <div class="ill-embed-head">
+          <span class="ill-kicker">Lateral Finale · Think Outside the Box</span>
+          <span class="ill-tag" id="dots-readout">0 / 9 DOTS · 4 LINES LEFT</span>
+        </div>
+        <div class="ill-stage">
+          <canvas id="canvas-dots" width="640" height="380"></canvas>
+          <div class="ill-hint">CLICK TO DRAW 4 CONNECTED LINES · EXTEND PAST THE BOX</div>
+        </div>
+        <div class="tweak-bar">
+          <div class="btn-group">
+            <button class="tbtn" id="dots-reset" type="button">Reset</button>
+            <button class="tbtn" id="dots-hint" type="button">Show Boundary Hint</button>
+            <button class="tbtn primary" id="dots-solve" type="button">Animate Solution ✦</button>
+          </div>
         </div>
       </div>
     </div>
@@ -397,5 +510,6 @@
 
 <script src="js/guitar-audio.js"></script>
 <script src="js/interactions.js"></script>
+<script src="js/illusions.js"></script>
 </body>
 </html>

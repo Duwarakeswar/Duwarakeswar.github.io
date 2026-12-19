@@ -25,12 +25,13 @@
 
   const soundBtn = document.getElementById('sound-toggle');
   const soundLabel = document.getElementById('sound-label');
-  if (soundBtn && engine) {
-    soundBtn.addEventListener('click', () => {
-      const on = engine.toggleAmbient();
-      soundBtn.classList.toggle('on', on);
-      soundBtn.setAttribute('aria-pressed', String(on));
-      if (soundLabel) soundLabel.textContent = on ? 'Acoustic: On' : 'Acoustic: Off';
+  if (soundBtn && engine && !soundBtn.dataset.bound) {
+    soundBtn.dataset.bound = '1';
+    soundBtn.addEventListener('click', () => engine.toggle());
+    engine.onChange(({ enabled }) => {
+      soundBtn.classList.toggle('on', enabled);
+      soundBtn.setAttribute('aria-pressed', String(enabled));
+      if (soundLabel) soundLabel.textContent = enabled ? 'Acoustic: On' : 'Acoustic: Off';
     });
   }
 

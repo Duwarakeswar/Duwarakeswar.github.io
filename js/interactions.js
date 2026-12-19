@@ -15,7 +15,8 @@
   // 1. Top Nav Acoustic Sound Pill
   const soundBtn = document.getElementById('sound-toggle');
   const soundLabel = document.getElementById('sound-label');
-  if (soundBtn && engine) {
+  if (soundBtn && engine && !soundBtn.dataset.bound) {
+    soundBtn.dataset.bound = '1';
     soundBtn.addEventListener('click', () => engine.toggle());
     engine.onChange(({ enabled }) => {
       soundBtn.classList.toggle('on', enabled);
