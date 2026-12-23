@@ -206,17 +206,234 @@ button { font-family: inherit; cursor: pointer; }
   pointer-events: none;
 }
 
-/* ==================== HERO: FUKUDA SPOTLIGHT & SHADOW ARCHITECTURE ==================== */
+/* ==================== HERO: INTERACTIVE BEHANCE-STYLE ENGINEERING BLUEPRINT ==================== */
 .hero-wrap {
   position: relative;
   overflow: hidden;
-  padding: clamp(56px, 8vw, 118px) 0 clamp(48px, 6vw, 92px);
-  /* Gist of Illusion 2: Living Volumetric Studio Spotlight following cursor */
+  padding: clamp(44px, 6vw, 84px) 0 clamp(36px, 5vw, 64px);
+  /* Blueprint midnight navy fading smoothly into Nocturne #090b0f + living spotlight */
   background:
-    radial-gradient(680px circle at var(--hx, 65%) var(--hy, 35%), rgba(216, 172, 87, 0.11), transparent 62%),
-    radial-gradient(520px circle at calc(100% - var(--hx, 65%)) calc(100% - var(--hy, 35%)), rgba(111, 163, 199, 0.08), transparent 60%),
-    var(--bg);
+    radial-gradient(640px circle at var(--hx, 65%) var(--hy, 35%), rgba(216, 172, 87, 0.14), transparent 62%),
+    radial-gradient(760px circle at 25% 22%, rgba(36, 94, 168, 0.28), transparent 68%),
+    linear-gradient(180deg, #0b2140 0%, #091830 52%, #090b0f 100%);
 }
+/* Crisp double-scale blueprint drafting grid */
+.hero-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(132, 180, 224, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(132, 180, 224, 0.09) 1px, transparent 1px),
+    linear-gradient(to right, rgba(132, 180, 224, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(132, 180, 224, 0.16) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.75) 68%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.75) 68%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Blueprint drafting registration accents (+, x, o) */
+.bp-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: rgba(212, 232, 250, 0.36);
+}
+.bp-marks span { position: absolute; }
+
+/* Interactive Clickable Blueprint Product Vectors Strip */
+.blueprint-deck {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(32px, 4.2vw, 52px);
+  padding: clamp(18px, 2.4vw, 28px) clamp(14px, 2vw, 24px);
+  border-radius: 20px;
+  border: 1px solid rgba(132, 180, 224, 0.24);
+  background: rgba(8, 22, 44, 0.42);
+  backdrop-filter: blur(6px);
+}
+.blueprint-deck-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(190, 218, 244, 0.72);
+}
+.blueprint-deck-head b { color: var(--accent); font-weight: 600; }
+
+.blueprint-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 1020px) { .blueprint-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 620px)  { .blueprint-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.bp-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(132, 180, 224, 0.14);
+  background: rgba(9, 25, 49, 0.35);
+  color: rgba(237, 242, 248, 0.92);
+  text-align: center;
+  transition: transform 0.35s var(--ease-expo), border-color 0.28s, background 0.28s, box-shadow 0.35s;
+}
+.bp-item svg {
+  width: 100%;
+  max-width: 150px;
+  height: 104px;
+  overflow: visible;
+}
+.bp-item svg path,
+.bp-item svg rect,
+.bp-item svg circle,
+.bp-item svg ellipse,
+.bp-item svg line,
+.bp-item svg polyline {
+  fill: none;
+  stroke: rgba(237, 242, 248, 0.88);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.28s var(--ease-expo), filter 0.28s;
+}
+.bp-item svg .bp-dim {
+  stroke: rgba(132, 180, 224, 0.55);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+}
+.bp-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  background: rgba(216, 172, 87, 0.10);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+.bp-item:hover svg path,
+.bp-item:hover svg rect,
+.bp-item:hover svg circle,
+.bp-item:hover svg ellipse,
+.bp-item:hover svg line,
+.bp-item:hover svg polyline {
+  stroke: var(--accent);
+  filter: drop-shadow(0 0 6px rgba(216, 172, 87, 0.45));
+}
+.bp-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(237, 242, 248, 0.9);
+  transition: color 0.25s;
+}
+.bp-item:hover .bp-label { color: var(--accent); }
+.bp-jump {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(132, 180, 224, 0.72);
+}
+.bp-item:hover .bp-jump { color: var(--ink); }
+
+/* Precision Vernier Caliper Identity Bar: Mechanical Engineer + Product Designer */
+.vernier-bar {
+  margin-top: 28px;
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 100%;
+  padding: 14px 20px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(132, 180, 224, 0.28);
+  background: rgba(8, 19, 36, 0.78);
+  backdrop-filter: blur(12px);
+  cursor: ew-resize;
+  user-select: none;
+  transition: border-color 0.25s var(--ease-expo), box-shadow 0.25s var(--ease-expo);
+}
+.vernier-bar.shifting {
+  border-color: var(--accent);
+  box-shadow: 0 0 30px rgba(216, 172, 87, 0.24);
+}
+.vernier-roles {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.vernier-role {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: opacity 0.25s, transform 0.25s;
+}
+.vernier-role strong {
+  font-family: var(--mono);
+  font-size: clamp(12px, 1.25vw, 14.5px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.vernier-role small {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.vernier-role.eng strong { color: #84b8e6; }
+.vernier-role.des strong { color: var(--accent); }
+.vernier-plus {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: rgba(237, 234, 226, 0.55);
+}
+.vernier-ruler {
+  position: relative;
+  height: 12px;
+  border-top: 1px solid rgba(132, 180, 224, 0.30);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(132, 180, 224, 0.45) 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(90deg, rgba(216, 172, 87, 0.55) 0 1px, transparent 1px 50px);
+  background-size: 100% 6px, 100% 10px;
+  background-repeat: no-repeat;
+}
+.vernier-cursor {
+  position: absolute;
+  top: -3px;
+  left: var(--vx, 50%);
+  width: 2px;
+  height: 16px;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  transform: translateX(-50%);
+}
+.vernier-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: rgba(190, 218, 244, 0.62);
+}
+.vernier-foot b { color: var(--accent); }
 
 /* Subtle architectural 9-dot registration motif (Gist of Illusion 4) */
 .hero-reg-dots {
@@ -1303,6 +1520,290 @@ button { font-family: inherit; cursor: pointer; }
 }
 .contact-links a:hover { transform: translateX(8px); color: var(--accent); }
 
+/* ==================== ARCHITECTURAL 0.6S ENTRANCE PRELOADER ==================== */
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #071326;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  animation: curtainFade 0.65s cubic-bezier(0.76, 0, 0.24, 1) 0.42s forwards;
+}
+.intro-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+}
+.intro-mark b {
+  font-size: 26px;
+  letter-spacing: 0.34em;
+  color: var(--ink);
+  padding-left: 0.34em;
+}
+.intro-mark span {
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+@keyframes curtainFade {
+  0%   { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-16px); visibility: hidden; }
+}
+
+/* ==================== 30-SECOND RECRUITER SNAPSHOT STRIP (OPTION 4) ==================== */
+.snapshot-strip {
+  background: #0b0e15;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 22px 0;
+}
+.snapshot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+@media (max-width: 900px) { .snapshot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .snapshot-grid { grid-template-columns: 1fr; } }
+.snap-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 14px;
+  border-left: 1px solid rgba(216, 172, 87, 0.32);
+}
+.snap-k {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.snap-v {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.snap-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ==================== PULSING X-RAY BEACON ON RUGGED (OPTION 5) ==================== */
+.xray-beacon {
+  position: absolute;
+  top: 44%;
+  left: 52%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease-expo);
+}
+.xray-beacon::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 172, 87, 0.55);
+  animation: xrayPulse 2s ease-out infinite;
+}
+.xray-beacon span {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  background: rgba(9, 11, 15, 0.84);
+  padding: 3px 6px;
+  border-radius: 999px;
+}
+.xray-stage.discovered .xray-beacon { opacity: 0; }
+@keyframes xrayPulse {
+  0%   { transform: scale(0.85); opacity: 0.9; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+/* Target arrival highlight when clicked from Hero Blueprint */
+.bp-arrival {
+  animation: arrivalGlow 1.3s var(--ease-expo);
+}
+@keyframes arrivalGlow {
+  0%   { box-shadow: 0 0 0 0 rgba(216, 172, 87, 0.55); }
+  40%  { box-shadow: 0 0 0 10px rgba(216, 172, 87, 0.18), 0 0 42px rgba(216, 172, 87, 0.25); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* ==================== PROJECT ACTIONS ROW & CASE-STUDY DRAWER (OPTION 3) ==================== */
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+.btn-drawer {
+  border: 1px solid rgba(216, 172, 87, 0.45);
+  background: rgba(216, 172, 87, 0.10);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 999px;
+  transition: background 0.22s, color 0.22s, transform 0.22s;
+}
+.btn-drawer:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  transform: translateY(-1px);
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  background: rgba(5, 7, 11, 0.78);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease-expo);
+}
+.drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.case-drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  z-index: 135;
+  width: min(760px, 100vw);
+  background: #0d1119;
+  border-left: 1px solid var(--border-strong);
+  transform: translateX(100%);
+  transition: transform 0.48s var(--ease-expo);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.case-drawer.open { transform: translateX(0); }
+
+.drawer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 26px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(9, 11, 15, 0.85);
+}
+.drawer-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 26px 26px 40px;
+}
+.drawer-body h2 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: -0.03em;
+}
+.drawer-lead {
+  margin: 0 0 22px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.drawer-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+@media (max-width: 580px) { .drawer-specs { grid-template-columns: 1fr; } }
+.drawer-spec {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+}
+.drawer-spec small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.drawer-spec strong { font-size: 13.5px; color: var(--ink); font-weight: 500; }
+
+.drawer-gallery {
+  display: grid;
+  gap: 16px;
+}
+.drawer-gallery figure {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #090b0f;
+}
+.drawer-gallery img { width: 100%; height: auto; display: block; }
+.drawer-gallery figcaption {
+  padding: 10px 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+.drawer-foot {
+  padding: 16px 26px;
+  border-top: 1px solid var(--border);
+  background: rgba(9, 11, 15, 0.92);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ==================== ONE-CLICK COPY EMAIL BUTTON (OPTION 5) ==================== */
+.email-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.copy-btn {
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  transition: all 0.22s var(--ease-expo);
+}
+.copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+.copy-btn.copied {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+}
+
 .site-footer {
   border-top: 1px solid var(--border);
   padding: 24px 0;
@@ -1316,14 +1817,11 @@ button { font-family: inherit; cursor: pointer; }
 .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
 
 @media (max-width: 600px) {
-  .refract-wrap { padding: 10px 14px; gap: 8px; }
-  .refract-track { font-size: 10px; letter-spacing: 0.04em; }
-  .refract-hint { display: none; }
-  .reframe-pill { font-size: 9.5px; padding: 6px 10px; }
   .xray-stage { cursor: crosshair; }
 }
 @media (hover: none) { .cnav { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; }
+  .intro-curtain { display: none; }
 }

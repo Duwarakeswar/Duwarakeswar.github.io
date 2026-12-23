@@ -1,16 +1,25 @@
 /**
- * Duwarakeswar D S — Nocturne Interactive Portfolio Engine
- * - Working Keyboard Shift + Pointer Glide Dual-Perspective Refraction Pill
- * - 5-Tweak Label Style Preview Switcher
- * - Hero Living Spotlight & Dynamic Cast-Shadow Typography
- * - Smart Cooker 36-Frame Spring-Damped Exploded Choreography
- * - RUGGED X-Ray Lens, Last Login Carousel, 3D Product Films Cinema
+ * Duwarakeswar D S — Interactive Blueprint & Nocturne Portfolio Engine
+ * - Precision Vernier Bar (Mechanical Engineer + Product Designer, Shift + Glide)
+ * - Clickable Hero Blueprint Vectors with smooth arrival highlight
+ * - Scroll-Driven + Manually Scrubbable 36-Frame Smart Cooker Exploded View
+ * - Interactive Slide-Over Visual Case-Study Drawers
+ * - RUGGED X-Ray Loupe + Discovery Beacon, 3D Films Cinema, Copy Email
  */
 (function () {
   'use strict';
 
   const engine = window.GuitarEngine;
   const chime = (idx) => { if (engine && engine.enabled) engine.playUIChime(idx); };
+
+  const curtain = document.querySelector('.intro-curtain');
+  if (curtain) {
+    if (location.search.includes('no-intro')) {
+      curtain.remove();
+    } else {
+      setTimeout(() => curtain.remove(), 1150);
+    }
+  }
 
   // ==================== 1. TOP NAV ACOUSTIC SOUND PILL ====================
   const soundBtn = document.getElementById('sound-toggle');
@@ -54,7 +63,7 @@
     requestAnimationFrame(cursorTick);
   }
 
-  // ==================== 4. SCROLL REVEAL + MOIRE SHUTTER PARALLAX ====================
+  // ==================== 3. SCROLL REVEAL + MOIRE SHUTTER PARALLAX ====================
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
@@ -64,7 +73,7 @@
           io.unobserve(en.target);
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
     revealEls.forEach((el) => io.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('in'));
@@ -78,7 +87,7 @@
     }, { passive: true });
   }
 
-  // ==================== 5. HERO: FUKUDA SPOTLIGHT & CAST-SHADOW TYPOGRAPHY ====================
+  // ==================== 4. HERO: LIVING BLUEPRINT SPOTLIGHT & CAST-SHADOW ====================
   const heroStage = document.getElementById('hero-stage');
   const heroAngleVal = document.getElementById('hero-angle-val');
   if (heroStage) {
@@ -99,7 +108,7 @@
       heroStage.style.setProperty('--sy', sy.toFixed(1) + 'px');
       if (heroAngleVal) {
         const deg = Math.round(((hx - 50) / 50) * 45);
-        const mode = deg < -16 ? 'ENGINEERING' : (deg > 16 ? 'INTUITION' : 'BALANCED');
+        const mode = deg < -16 ? 'ENGINEERING' : (deg > 16 ? 'DESIGN' : 'BALANCED');
         heroAngleVal.textContent = `${deg > 0 ? '+' : ''}${deg}° · ${mode}`;
       }
       requestAnimationFrame(heroTick);
@@ -107,81 +116,86 @@
     requestAnimationFrame(heroTick);
   }
 
-  // ==================== 6. DUAL-PERSPECTIVE REFRACTION PILL (HOLD SHIFT + MOVE, GLIDE, OR CLICK) ====================
-  const refractWrap = document.getElementById('refract-bar');
-  const refractTrack = document.getElementById('refract-track');
-  const refractHint = document.getElementById('refract-hint');
-  if (refractWrap && refractTrack) {
-    let curRx = 50;
-    let targetRx = 50;
-    let shiftDown = false;
-    let draggingPill = false;
+  // ==================== 5. VERNIER CALIPER IDENTITY BAR (MECHANICAL ENGINEER + PRODUCT DESIGNER) ====================
+  const vBar = document.getElementById('vernier-bar');
+  const vRuler = document.getElementById('vernier-ruler');
+  const vReadout = document.getElementById('vernier-readout');
+  const vEng = document.getElementById('v-eng');
+  const vDes = document.getElementById('v-des');
+  if (vBar && vRuler) {
+    let curV = 50, targetV = 50, shiftDown = false, draggingV = false;
 
-    const setFromTrackX = (clientX) => {
-      const r = refractTrack.getBoundingClientRect();
-      targetRx = Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100));
+    const setFromBar = (clientX) => {
+      const r = vRuler.getBoundingClientRect();
+      targetV = Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100));
     };
 
-    // Direct pointer glide / drag over the pill
-    refractWrap.addEventListener('pointerenter', (e) => {
-      refractWrap.classList.add('shifting');
-      setFromTrackX(e.clientX);
+    vBar.addEventListener('pointerenter', (e) => { vBar.classList.add('shifting'); setFromBar(e.clientX); });
+    vBar.addEventListener('pointerdown', (e) => { draggingV = true; vBar.classList.add('shifting'); setFromBar(e.clientX); });
+    vBar.addEventListener('pointermove', (e) => setFromBar(e.clientX));
+    vBar.addEventListener('pointerleave', () => {
+      if (!shiftDown && !draggingV) { vBar.classList.remove('shifting'); targetV = 50; }
     });
-    refractWrap.addEventListener('pointerdown', (e) => {
-      draggingPill = true;
-      refractWrap.classList.add('shifting');
-      setFromTrackX(e.clientX);
-    });
-    refractWrap.addEventListener('pointermove', (e) => {
-      setFromTrackX(e.clientX);
-    });
-    refractWrap.addEventListener('pointerleave', () => {
-      if (!shiftDown && !draggingPill) refractWrap.classList.remove('shifting');
-    });
-    refractWrap.addEventListener('click', () => {
-      targetRx = targetRx > 50 ? 0 : 100;
+    vBar.addEventListener('click', () => {
+      targetV = targetV < 40 ? 85 : (targetV > 60 ? 15 : 85);
       chime(2);
     });
 
-    // Keyboard Shift + mouse move ANYWHERE on the page!
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Shift' && !shiftDown) {
         shiftDown = true;
-        refractWrap.classList.add('shifting');
-        if (refractHint) refractHint.textContent = 'SHIFT ACTIVE · MOVE ⇄';
-        // Immediately shift cleanly to reveal Product Designer side if near middle
-        if (targetRx > 35 && targetRx < 65) targetRx = 100;
+        vBar.classList.add('shifting');
         chime(1);
       }
     });
     window.addEventListener('keyup', (e) => {
       if (e.key === 'Shift') {
         shiftDown = false;
-        if (!draggingPill) refractWrap.classList.remove('shifting');
-        if (refractHint) refractHint.textContent = 'HOLD SHIFT / GLIDE ⇄';
+        if (!draggingV) vBar.classList.remove('shifting');
       }
     });
     window.addEventListener('pointerup', () => {
-      draggingPill = false;
-      if (!shiftDown) refractWrap.classList.remove('shifting');
+      draggingV = false;
+      if (!shiftDown) vBar.classList.remove('shifting');
     });
     window.addEventListener('pointermove', (e) => {
       if (shiftDown) {
-        // Map full viewport width (with comfortable margins) smoothly to 0..100%
-        const frac = (e.clientX / window.innerWidth) * 100;
-        targetRx = Math.max(0, Math.min(100, frac));
-      } else if (draggingPill) {
-        setFromTrackX(e.clientX);
+        targetV = Math.max(0, Math.min(100, (e.clientX / window.innerWidth) * 100));
+      } else if (draggingV) {
+        setFromBar(e.clientX);
       }
     });
 
-    function refractTick() {
-      curRx += (targetRx - curRx) * 0.16;
-      refractTrack.style.setProperty('--rx', curRx.toFixed(2) + '%');
-      requestAnimationFrame(refractTick);
+    function vernierTick() {
+      curV += (targetV - curV) * 0.14;
+      vRuler.style.setProperty('--vx', curV.toFixed(1) + '%');
+      if (vEng && vDes) {
+        vEng.style.opacity = curV > 70 ? '0.52' : '1';
+        vDes.style.opacity = curV < 30 ? '0.52' : '1';
+      }
+      if (vReadout) {
+        const tag = curV < 34 ? 'CAD & DFM FOCUS' : (curV > 66 ? 'FORM & CMF FOCUS' : 'ENGINEER + DESIGNER');
+        vReadout.textContent = `${curV.toFixed(1)} mm · ${tag}`;
+      }
+      requestAnimationFrame(vernierTick);
     }
-    requestAnimationFrame(refractTick);
+    requestAnimationFrame(vernierTick);
   }
+
+  // ==================== 6. INTERACTIVE BLUEPRINT VECTOR JUMPS ====================
+  document.querySelectorAll('[data-bp-target]').forEach((link, idx) => {
+    link.addEventListener('click', (e) => {
+      const sel = link.dataset.bpTarget;
+      const el = document.querySelector(sel);
+      if (!el) return;
+      e.preventDefault();
+      chime(idx);
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('bp-arrival');
+      void el.offsetWidth;
+      el.classList.add('bp-arrival');
+    });
+  });
 
   // ==================== 7. SUBTLE 3D PERSPECTIVE TILT ====================
   document.querySelectorAll('[data-tilt]').forEach((el) => {
@@ -189,14 +203,15 @@
       const r = el.getBoundingClientRect();
       const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
       const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      el.style.transform = `perspective(1200px) rotateY(${(nx * 2.6).toFixed(2)}deg) rotateX(${(-ny * 2.0).toFixed(2)}deg)`;
+      el.style.transform = `perspective(1200px) rotateY(${(nx * 2.4).toFixed(2)}deg) rotateX(${(-ny * 1.8).toFixed(2)}deg)`;
     });
     el.addEventListener('pointerleave', () => {
       el.style.transform = 'perspective(1200px) rotateY(0deg) rotateX(0deg)';
     });
   });
 
-  // ==================== 8. SMART COOKER 36-FRAME SPRING-DAMPED EXPLODED CHOREOGRAPHY ====================
+  // ==================== 8. SCROLL-DRIVEN + SCRUBBABLE SMART COOKER EXPLODED VIEW (OPTION 2) ====================
+  const scCard = document.getElementById('sc-flagship');
   const expStage = document.getElementById('explode-stage');
   const expImg = document.getElementById('explode-img');
   const expRange = document.getElementById('explode-range');
@@ -208,6 +223,8 @@
   if (expImg && expRange) {
     let preloaded = false;
     let curF = 1, targetF = 1, lastRendered = 1, autoDir = 0;
+    let manualOverride = false;
+    let manualTimer = null;
     const frameSrc = (n) => `assets/interactive/explode/f_${String(n).padStart(2, '0')}.webp`;
 
     function preloadFrames() {
@@ -216,8 +233,30 @@
       for (let k = 1; k <= TOTAL_FRAMES; k++) { const im = new Image(); im.src = frameSrc(k); }
     }
 
-    expRange.addEventListener('pointerdown', preloadFrames);
-    expRange.addEventListener('input', (e) => { autoDir = 0; targetF = Number(e.target.value); });
+    function takeManualControl() {
+      manualOverride = true;
+      clearTimeout(manualTimer);
+      // After 4.5s of idle scrolling away, scroll-drive can gently resume if user scrolls again
+      manualTimer = setTimeout(() => { manualOverride = false; }, 4500);
+    }
+
+    // Automatic scroll-linked exploded progression as user scrolls through Smart Cooker
+    if (scCard) {
+      window.addEventListener('scroll', () => {
+        const rect = scCard.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        if (rect.top < vh * 1.25 && rect.bottom > -200) preloadFrames();
+        if (manualOverride || autoDir !== 0) return;
+
+        // Progress 0 when card enters lower viewport -> 1 when card passes upper-middle
+        const progress = (vh * 0.72 - rect.top) / (vh * 0.75);
+        const clamped = Math.max(0, Math.min(1, progress));
+        targetF = 1 + clamped * (TOTAL_FRAMES - 1);
+      }, { passive: true });
+    }
+
+    expRange.addEventListener('pointerdown', () => { preloadFrames(); takeManualControl(); });
+    expRange.addEventListener('input', (e) => { autoDir = 0; takeManualControl(); targetF = Number(e.target.value); });
 
     if (expStage) {
       let dragging = false;
@@ -227,14 +266,15 @@
         targetF = 1 + frac * (TOTAL_FRAMES - 1);
       };
       expStage.addEventListener('pointerenter', preloadFrames);
-      expStage.addEventListener('pointerdown', (e) => { dragging = true; autoDir = 0; preloadFrames(); scrubX(e.clientX); });
+      expStage.addEventListener('pointerdown', (e) => { dragging = true; autoDir = 0; preloadFrames(); takeManualControl(); scrubX(e.clientX); });
       window.addEventListener('pointerup', () => { dragging = false; });
-      expStage.addEventListener('pointermove', (e) => { if (dragging) scrubX(e.clientX); });
+      expStage.addEventListener('pointermove', (e) => { if (dragging) { takeManualControl(); scrubX(e.clientX); } });
     }
 
     if (expPlay) {
       expPlay.addEventListener('click', () => {
         preloadFrames();
+        takeManualControl();
         autoDir = targetF > TOTAL_FRAMES * 0.6 ? -1 : 1;
         chime(3);
       });
@@ -245,7 +285,7 @@
         targetF = Math.max(1, Math.min(TOTAL_FRAMES, targetF + autoDir * 0.42));
         if (targetF <= 1 || targetF >= TOTAL_FRAMES) autoDir = 0;
       }
-      curF += (targetF - curF) * 0.16;
+      curF += (targetF - curF) * 0.14;
       const idx = Math.max(1, Math.min(TOTAL_FRAMES, Math.round(curF)));
       if (idx !== lastRendered) {
         lastRendered = idx;
@@ -260,27 +300,22 @@
     requestAnimationFrame(explodeTick);
   }
 
-  // ==================== 9. X-RAY OPTICAL LOUPE (RUGGED CARD) ====================
+  // ==================== 9. X-RAY OPTICAL LOUPE + DISCOVERY BEACON (RUGGED) ====================
   document.querySelectorAll('[data-xray]').forEach((stage) => {
     const radius = Number(stage.dataset.radius || 106);
     let x = 200, y = 200, tx = 200, ty = 200, active = false;
 
-    stage.addEventListener('pointerenter', (e) => {
-      const r = stage.getBoundingClientRect();
-      x = tx = e.clientX - r.left;
-      y = ty = e.clientY - r.top;
-      active = true;
-      stage.classList.add('scanning');
-      stage.style.setProperty('--xr', radius + 'px');
-    });
-    stage.addEventListener('pointermove', (e) => {
+    const startScan = (e) => {
       const r = stage.getBoundingClientRect();
       tx = e.clientX - r.left;
       ty = e.clientY - r.top;
+      if (!active) { x = tx; y = ty; }
       active = true;
-      stage.classList.add('scanning');
+      stage.classList.add('scanning', 'discovered');
       stage.style.setProperty('--xr', radius + 'px');
-    });
+    };
+    stage.addEventListener('pointerenter', startScan);
+    stage.addEventListener('pointermove', startScan);
     stage.addEventListener('pointerleave', () => {
       active = false;
       stage.classList.remove('scanning');
@@ -299,7 +334,109 @@
     requestAnimationFrame(xrayTick);
   });
 
-  // ==================== 10. CAROUSELS ====================
+  // ==================== 10. INTERACTIVE VISUAL CASE-STUDY DRAWERS (OPTION 3) ====================
+  const CASE_DATA = {
+    'smart-cooker': {
+      kicker: 'Flagship Case Study · Product Design Studio · IIT Kanpur',
+      title: 'Smart Cooker — 6 L Electric Pressure Cooker',
+      lead: 'Conventional electric pressure cookers overwhelm Indian home cooks with 26 membrane buttons, flat unreadable 7-segment screens, and blind steam timing. Smart Cooker reframes the appliance around a single tactile rotary dial, a 33.5° anti-glare OLED angled toward standing eye-height, a PTFE-free ceramic pot, and five active sensors.',
+      pdf: 'files/Smart-Cooker-Portfolio.pdf',
+      specs: [
+        { k: 'Core Reframe', v: '26 buttons → 1 tactile dial + 33.5° OLED' },
+        { k: 'Hardware & DFM', v: '8-part architecture · 5 active sensors' },
+        { k: 'CMF & Visuals', v: '8 colourways · Rhino + Blender CGI' },
+      ],
+      gallery: [
+        { src: 'assets/work/sc-1.jpg', cap: '01 · Hero Form — Calm countertop proportion & ceramic cream matte finish' },
+        { src: 'assets/work/sc-2.jpg', cap: '02 · Human Factors — 33.5° inclined OLED fascia & single rotary dial' },
+        { src: 'assets/work/sc-3.jpg', cap: '03 · Exploded Sub-Assembly — 8 serviceable components & PTFE-free ceramic pot' },
+        { src: 'assets/work/sc-4.jpg', cap: '04 · CMF Exploration — Eight studio-matched mineral & matte colourways' },
+        { src: 'assets/work/sc-5.jpg', cap: '05 · Kitchen Context — Designed to belong beside cookware, not hide in cabinets' },
+      ],
+    },
+    'rugged': {
+      kicker: 'Industrial Design · CMF · Form Exploration',
+      title: 'RUGGED — Outdoor Mosquito Repellent Vaporizer',
+      lead: 'Standard liquid vaporizers look like fragile bedroom night-lights. RUGGED reframes the category for outdoor camps, verandas, and rural estates — drawing from geological strata with an in-mould hammertone surface finish that hides scuffs and improves grip.',
+      pdf: 'files/RUGGED-Portfolio.pdf',
+      specs: [
+        { k: 'Target Context', v: 'Outdoor verandas, camps & rugged utility' },
+        { k: 'Surface CMF', v: 'In-mould hammertone + stepped strata' },
+        { k: 'Process', v: '21 hand ideation sketches → Rhino → Blender' },
+      ],
+      gallery: [
+        { src: 'assets/work/rg-1.jpg', cap: '01 · Final Hero — Faceted hammertone cap & warm earth-toned stepped housing' },
+        { src: 'assets/work/rg-2.jpg', cap: '02 · Ideation — 21 rapid marker & pen form studies exploring rugged geometry' },
+        { src: 'assets/work/rg-3.jpg', cap: '03 · Detail Study — Recessed LED indicator & tactile surface break lines' },
+        { src: 'assets/work/rg-4.jpg', cap: '04 · Orthographic & Proportion — Ergonomic plug grip & refill compatibility' },
+        { src: 'assets/work/rg-5.jpg', cap: '05 · Material & Lighting — Studio macro surface texture validation' },
+      ],
+    },
+    'last-login': {
+      kicker: 'Game Design · Accessible Interaction · Illuminati Games',
+      title: 'The Last Login — Hands-Free Eye-Tracked Game',
+      lead: 'Built completely without keyboard, mouse, or controller. Using Unity and a Tobii eye tracker, every gaze fixation becomes the sole storytelling and puzzle-solving tool — turning an accessibility constraint into an intimate retro-desktop thriller.',
+      pdf: 'files/The-Last-Login.pdf',
+      specs: [
+        { k: 'Input Constraint', v: '100% eye-gaze only (zero hand input)' },
+        { k: 'Tech Stack', v: 'Unity · Tobii Eye Tracker · Retro UI' },
+        { k: 'Design Principle', v: 'Accessibility as the core narrative mechanic' },
+      ],
+      gallery: [
+        { src: 'assets/work/ll-1.jpg', cap: '01 · Atmosphere — CRT desktop world framed around gaze focus' },
+        { src: 'assets/work/ll-2.jpg', cap: '02 · Gameplay — Dwell-time triggers tuned to eliminate eye fatigue' },
+        { src: 'assets/work/ll-3.jpg', cap: '03 · Gaze UI — High-contrast target hierarchy for reliable eye tracking' },
+        { src: 'assets/work/ll-4.jpg', cap: '04 · Narrative — Unfolding clues discovered purely by where you look' },
+        { src: 'assets/work/ll-5.jpg', cap: '05 · Final Prototype — Tested hands-free end-to-end' },
+      ],
+    },
+  };
+
+  const backdrop = document.getElementById('drawer-backdrop');
+  const drawer = document.getElementById('case-drawer');
+  const dKicker = document.getElementById('drawer-kicker');
+  const dTitle = document.getElementById('drawer-title');
+  const dLead = document.getElementById('drawer-lead');
+  const dSpecs = document.getElementById('drawer-specs');
+  const dGallery = document.getElementById('drawer-gallery');
+  const dPdf = document.getElementById('drawer-pdf');
+  const dClose = document.getElementById('drawer-close');
+  const dBody = document.getElementById('drawer-body');
+
+  function openDrawer(key) {
+    const data = CASE_DATA[key];
+    if (!data || !drawer || !backdrop) return;
+    dKicker.textContent = data.kicker;
+    dTitle.textContent = data.title;
+    dLead.textContent = data.lead;
+    dPdf.href = data.pdf;
+    dSpecs.innerHTML = data.specs
+      .map((s) => `<div class="drawer-spec"><small>${s.k}</small><strong>${s.v}</strong></div>`)
+      .join('');
+    dGallery.innerHTML = data.gallery
+      .map((g) => `<figure><img src="${g.src}" alt="${g.cap}" loading="lazy" /><figcaption>${g.cap}</figcaption></figure>`)
+      .join('');
+    if (dBody) dBody.scrollTop = 0;
+    backdrop.classList.add('open');
+    drawer.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    chime(2);
+  }
+
+  function closeDrawer() {
+    if (!drawer || !backdrop) return;
+    backdrop.classList.remove('open');
+    drawer.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-open-case]').forEach((btn) => {
+    btn.addEventListener('click', () => openDrawer(btn.dataset.openCase));
+  });
+  dClose && dClose.addEventListener('click', closeDrawer);
+  backdrop && backdrop.addEventListener('click', closeDrawer);
+
+  // ==================== 11. CAROUSELS ====================
   document.querySelectorAll('[data-carousel]').forEach((el) => {
     const track = el.querySelector('.track');
     const slides = el.querySelectorAll('.slide');
@@ -328,7 +465,7 @@
     go(0);
   });
 
-  // ==================== 11. 3D PRODUCT FILMS HOVER PREVIEW & LIGHTBOX ====================
+  // ==================== 12. 3D PRODUCT FILMS HOVER PREVIEW & LIGHTBOX ====================
   const lightbox = document.getElementById('film-lightbox');
   const lbVideo = document.getElementById('lightbox-video');
   const lbTitle = document.getElementById('lightbox-title');
@@ -358,9 +495,11 @@
   }
   lbClose && lbClose.addEventListener('click', closeLightbox);
   lightbox && lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeLightbox(); closeDrawer(); }
+  });
 
-  // ==================== 12. OUTSIDE-THE-BOX CONTACT FRAME ====================
+  // ==================== 13. OUTSIDE-THE-BOX CONTACT & ONE-CLICK COPY EMAIL ====================
   const outFrame = document.getElementById('outside-frame');
   const outTag = document.getElementById('outside-tag');
   if (outFrame) {
@@ -371,6 +510,23 @@
     outFrame.addEventListener('pointerleave', () => {
       outFrame.classList.remove('breached');
       if (outTag) outTag.textContent = 'Think Outside the Frame';
+    });
+  }
+
+  const copyBtn = document.getElementById('copy-email-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const email = copyBtn.dataset.email || 'dookiamudha002@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(() => {});
+      }
+      copyBtn.classList.add('copied');
+      copyBtn.textContent = 'Copied ✓';
+      chime(4);
+      setTimeout(() => {
+        copyBtn.classList.remove('copied');
+        copyBtn.textContent = 'Copy Email';
+      }, 2200);
     });
   }
 })();
