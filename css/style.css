@@ -294,30 +294,58 @@ button { font-family: inherit; cursor: pointer; }
   text-align: center;
   transition: transform 0.35s var(--ease-expo), border-color 0.28s, background 0.28s, box-shadow 0.35s;
 }
-.bp-sketch {
-  display: block;
-  width: 100%;
-  max-width: 162px;
-  height: 106px;
-  background: rgba(238, 243, 248, 0.94);
-  -webkit-mask: var(--mask) center / contain no-repeat;
-  mask: var(--mask) center / contain no-repeat;
-  transition: background 0.28s var(--ease-expo), filter 0.28s, transform 0.35s var(--ease-expo);
+.bp-sketch-img {
+  width: auto;
+  max-width: 152px;
+  height: 102px;
+  object-fit: contain;
+  opacity: 0.94;
+  transition: filter 0.28s var(--ease-expo), transform 0.35s var(--ease-expo), opacity 0.25s;
 }
-.bp-item:hover .bp-sketch {
-  background: var(--accent);
-  filter: drop-shadow(0 0 10px rgba(216, 172, 87, 0.55));
+.bp-item:hover .bp-sketch-img {
+  opacity: 1;
   transform: scale(1.06);
+  filter: brightness(0.92) sepia(1) saturate(3.2) hue-rotate(4deg) drop-shadow(0 0 10px rgba(216, 172, 87, 0.55));
 }
-.bp-stamp {
-  display: inline-block;
-  width: 112px;
+.bp-sketch-svg {
+  width: 100%;
+  max-width: 152px;
+  height: 102px;
+  overflow: visible;
+}
+.bp-sketch-svg path,
+.bp-sketch-svg rect,
+.bp-sketch-svg circle,
+.bp-sketch-svg ellipse,
+.bp-sketch-svg line {
+  fill: none;
+  stroke: rgba(240, 244, 249, 0.93);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.28s var(--ease-expo), filter 0.28s;
+}
+.bp-item:hover .bp-sketch-svg path,
+.bp-item:hover .bp-sketch-svg rect,
+.bp-item:hover .bp-sketch-svg circle,
+.bp-item:hover .bp-sketch-svg ellipse,
+.bp-item:hover .bp-sketch-svg line {
+  stroke: var(--accent);
+  filter: drop-shadow(0 0 8px rgba(216, 172, 87, 0.55));
+}
+.bp-stamp-img {
   height: 44px;
-  background: rgba(238, 243, 248, 0.85);
-  -webkit-mask: url('../assets/blueprint/bp_eng_des.png') left center / contain no-repeat;
-  mask: url('../assets/blueprint/bp_eng_des.png') left center / contain no-repeat;
-  flex-shrink: 0;
+  width: auto;
+  opacity: 0.9;
+  display: block;
 }
+.bp-float {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.22;
+  z-index: 1;
+}
+@media (max-width: 780px) { .bp-float { display: none; } }
 .bp-item:hover {
   transform: translateY(-5px);
   border-color: var(--accent);

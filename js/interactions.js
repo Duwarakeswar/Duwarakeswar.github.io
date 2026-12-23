@@ -366,10 +366,10 @@
       ],
       gallery: [
         { src: 'assets/work/rg-1.jpg', cap: '01 · Final Hero — Faceted hammertone cap & warm earth-toned stepped housing' },
-        { src: 'assets/work/rg-2.jpg', cap: '02 · Ideation — 21 rapid marker & pen form studies exploring rugged geometry' },
-        { src: 'assets/work/rg-3.jpg', cap: '03 · Detail Study — Recessed LED indicator & tactile surface break lines' },
-        { src: 'assets/work/rg-4.jpg', cap: '04 · Orthographic & Proportion — Ergonomic plug grip & refill compatibility' },
-        { src: 'assets/work/rg-5.jpg', cap: '05 · Material & Lighting — Studio macro surface texture validation' },
+        { src: 'assets/work/rg-5.jpg', cap: '02 · Form Exploration — 21 hand ideation sketches exploring layered strata' },
+        { src: 'assets/work/rg-inspiration.jpg', cap: '03 · Form Inspiration Board — Armour, pinecone, pangolin & desert rock strata' },
+        { src: 'assets/work/rg-2.jpg', cap: '04 · Surface CMF — In-mould hammertone matte shell designed to resist scuffs' },
+        { src: 'assets/work/rg-4.jpg', cap: '05 · Context — Built for outdoor verandas, camps, and farms' },
       ],
     },
     'last-login': {
