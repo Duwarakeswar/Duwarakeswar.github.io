@@ -1,0 +1,12 @@
+{
+  "files": {
+    "ring": "ring.ogg",
+    "bonus": "bonus.ogg",
+    "count": "count.ogg",
+    "go": "go.ogg",
+    "crash": ["crash-boom.ogg", "crash-crunch.ogg"],
+    "pause": "pause.ogg",
+    "resume": "resume.ogg",
+    "over": "over.ogg"
+  }
+}

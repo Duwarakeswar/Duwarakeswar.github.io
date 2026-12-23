@@ -390,6 +390,41 @@
         { src: 'assets/work/ll-5.jpg', cap: '05 · 1999 In-Game World — Atmospheric rainy street explored purely through gaze' },
       ],
     },
+    'skyline-run': {
+      kicker: 'Independent Game · Two-Player Phone Tilt Co-op · Three.js',
+      title: 'SKYLINE RUN — Two-Player Cooperative Flight',
+      lead: 'An exhibition arcade flight game where control is split across two strangers or friends using their own phones: Player 1 tilts to steer left/right, Player 2 tilts to climb/dive. Features a full Three.js street-grid city, wing-tip trails, near-miss whooshes, spatial sound design, and live QR pairing.',
+      pdf: 'skyline-run/',
+      ctaLabel: 'Launch Live 2-Player Game ↗',
+      specs: [
+        { k: 'Players Required', v: '2 Players (2 Phones + 1 Screen)' },
+        { k: 'Split Controls', v: 'P1 Steers · P2 Controls Altitude' },
+        { k: 'Tech Stack', v: 'Three.js · WebRTC · Phone Tilt Sensors' },
+      ],
+      gallery: [
+        { src: 'assets/work/sr-1.jpg', cap: '01 · Live 3D City & Exhibition Lobby — Scan QR on two phones to pair immediately' },
+        { src: 'assets/work/sr-2.jpg', cap: '02 · Phone Tilt Controller — Instant motion calibration, sensitivity tuning & touch fallback' },
+      ],
+    },
+    'iitk-simulator': {
+      kicker: 'Independent Game · First-Person Campus Simulation · Unity 6',
+      title: 'IITK SIMULATOR — First Day at IIT Kanpur',
+      lead: 'A first-person Windows game built in Unity URP reconstructing the real IIT Kanpur campus from 7 AM at the Main Gate to Freshers’ Night at the OAT. Features dynamic weather, cycling physics, campus traffic, crowds, ragdoll moments, and mentor text quests.',
+      pdf: 'iitk-simulator/',
+      ctaLabel: 'Open Full Game Showcase ↗',
+      specs: [
+        { k: 'Engine', v: 'Unity 6 (URP) · C# · Windows' },
+        { k: 'World Scope', v: 'Full 7 AM → Night IITK Campus Cycle' },
+        { k: 'Systems', v: 'Cycling, Traffic, Monsoon, OAT Crowd' },
+      ],
+      gallery: [
+        { src: 'assets/work/iitk-1.jpg', cap: '01 · Main Gate — Entering IIT Kanpur across the railway crossing at 7 AM' },
+        { src: 'assets/work/iitk-2.jpg', cap: '02 · Campus Life — Cycling down tree-lined avenues past campus peacocks' },
+        { src: 'assets/work/iitk-3.jpg', cap: '03 · Freshers’ Night — Reaching the packed Open Air Theatre (OAT) after dark' },
+        { src: 'assets/work/iitk-4.jpg', cap: '04 · Dynamic Weather — Monsoon rainstorms, splashes, and campus traffic' },
+        { src: 'assets/work/iitk-5.jpg', cap: '05 · World Scale — Full low-poly aerial overview of the IITK campus map' },
+      ],
+    },
   };
 
   const backdrop = document.getElementById('drawer-backdrop');
@@ -410,6 +445,7 @@
     dTitle.textContent = data.title;
     dLead.textContent = data.lead;
     dPdf.href = data.pdf;
+    dPdf.textContent = data.ctaLabel || 'Download Full Case Study PDF ↗';
     dSpecs.innerHTML = data.specs
       .map((s) => `<div class="drawer-spec"><small>${s.k}</small><strong>${s.v}</strong></div>`)
       .join('');

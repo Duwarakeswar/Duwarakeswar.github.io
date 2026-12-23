@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261223b" />
+  <link rel="stylesheet" href="css/style.css?v=20261223c" />
 </head>
 <body>
 
@@ -116,7 +116,7 @@
           </a>
 
           <a href="#proj-lastlogin" class="bp-item" data-bp-target="#proj-lastlogin" data-cursor="JUMP">
-            <img class="bp-sketch-img" src="assets/blueprint/bp_lastlogin.png" alt="The Last Login CRT monitor hand-drawn 3/4 sketch" />
+            <img class="bp-sketch-img" src="assets/blueprint/bp_lastlogin.png?v=2" alt="The Last Login CRT monitor hand-drawn 3/4 sketch" />
             <span class="bp-label">The Last Login</span>
             <span class="bp-jump">Eye-Tracked Game ↓</span>
           </a>
@@ -272,6 +272,81 @@
           <div class="project-actions">
             <button class="btn-drawer" type="button" data-open-case="last-login">Quick Visual Story →</button>
             <a class="project-link" href="files/The-Last-Login-Portfolio.pdf" target="_blank" rel="noopener">Full PDF ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- SELF-DEVELOPED GAMES & INTERACTIVE WORLDS -->
+      <div class="sub-sec-head reveal">
+        <h3>Independent Game Development</h3>
+        <span class="sec-sub">Self-Developed · Three.js · WebRTC · Unity</span>
+      </div>
+
+      <div class="work-grid">
+        <!-- SKYLINE RUN: Live Playable 2-Player Phone Tilt Flight Game -->
+        <article id="proj-skyline" class="project-card reveal">
+          <div class="project-media-wrap">
+            <div class="carousel" data-carousel>
+              <div class="track">
+                <div class="slide"><img src="assets/work/sr-1.jpg" alt="Skyline Run Three.js 3D city arcade flight display" loading="lazy" /></div>
+                <div class="slide"><img src="assets/work/sr-2.jpg" alt="Skyline Run phone tilt controller interface" loading="lazy" /></div>
+              </div>
+              <button class="cnav prev" type="button" aria-label="Previous slide">‹</button>
+              <button class="cnav next" type="button" aria-label="Next slide">›</button>
+              <div class="dots" role="tablist"></div>
+            </div>
+          </div>
+          <div>
+            <div class="kicker-tags">
+              <span>2 Players Required</span>
+              <span>Phone Tilt Co-op</span>
+              <span>Three.js</span>
+              <span>WebRTC</span>
+            </div>
+            <h3 class="project-title">SKYLINE RUN <span>Co-op Arcade Flight</span></h3>
+          </div>
+          <p class="project-desc">A two-player cooperative 3D arcade flight game built for live exhibitions. Fly together through a dense street-grid city, weaving between rooftops, rings, and traffic with spatial flight physics and sound design.</p>
+          <div class="two-player-note">
+            <b>Requires 2 Players + 2 Phones</b>
+            Open the game on a laptop or TV, then scan the QR code with two phones — <strong>Player 1 tilts to steer</strong>, and <strong>Player 2 tilts to control altitude</strong>.
+          </div>
+          <div class="project-meta">Solo Developer · Three.js · WebRTC · Motion Sensors</div>
+          <div class="project-actions">
+            <a class="btn-play-live" href="skyline-run/" target="_blank" rel="noopener">Play Live (2 Players) ↗</a>
+            <button class="btn-drawer" type="button" data-open-case="skyline-run">Quick Visual Story →</button>
+          </div>
+        </article>
+
+        <!-- IITK SIMULATOR: First-Person Campus Day-in-the-Life (Unity) -->
+        <article id="proj-iitk" class="project-card reveal">
+          <div class="project-media-wrap">
+            <div class="carousel" data-carousel>
+              <div class="track">
+                <div class="slide"><img src="assets/work/iitk-1.jpg" alt="IITK Simulator — IIT Kanpur Main Gate approach" loading="lazy" /></div>
+                <div class="slide"><img src="assets/work/iitk-2.jpg" alt="IITK Simulator — Cycling past a peacock on campus" loading="lazy" /></div>
+                <div class="slide"><img src="assets/work/iitk-3.jpg" alt="IITK Simulator — Freshers' Night at OAT" loading="lazy" /></div>
+                <div class="slide"><img src="assets/work/iitk-4.jpg" alt="IITK Simulator — Monsoon rain and campus traffic" loading="lazy" /></div>
+                <div class="slide"><img src="assets/work/iitk-5.jpg" alt="IITK Simulator — Aerial view of IIT Kanpur campus" loading="lazy" /></div>
+              </div>
+              <button class="cnav prev" type="button" aria-label="Previous slide">‹</button>
+              <button class="cnav next" type="button" aria-label="Next slide">›</button>
+              <div class="dots" role="tablist"></div>
+            </div>
+          </div>
+          <div>
+            <div class="kicker-tags">
+              <span>Indie Game</span>
+              <span>Unity URP</span>
+              <span>World Building</span>
+              <span>First-Person</span>
+            </div>
+            <h3 class="project-title">IITK SIMULATOR <span>First-Day Campus World</span></h3>
+          </div>
+          <p class="project-desc">A first-person Windows game capturing an IIT Kanpur fresher’s entire first day across campus — from 7 AM at the Main Gate to cycling past peacocks, monsoon traffic, and Freshers’ Night at the OAT.</p>
+          <div class="project-meta">Solo Developer · Unity 6 · URP · C#</div>
+          <div class="project-actions">
+            <button class="btn-drawer" type="button" data-open-case="iitk-simulator">Quick Visual Story →</button>
+            <a class="project-link" href="iitk-simulator/" target="_blank" rel="noopener">Full Game Showcase ↗</a>
           </div>
         </article>
       </div>
@@ -479,7 +554,7 @@
   </div>
 </aside>
 
-<script src="js/guitar-audio.js?v=20261223b"></script>
-<script src="js/interactions.js?v=20261223b"></script>
+<script src="js/guitar-audio.js?v=20261223c"></script>
+<script src="js/interactions.js?v=20261223c"></script>
 </body>
 </html>

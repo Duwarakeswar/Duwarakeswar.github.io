@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SKYLINE RUN · 2-Player Phone Tilt Flight Game</title>
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script type="module" crossorigin src="./assets/tv-DY3VwTQ8.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/protocol-BmU-NIyd.js">
+    <link rel="stylesheet" crossorigin href="./assets/tv-CrZPcfr2.css">
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <header class="top">
+      <h1>SKYLINE RUN</h1>
+      <span class="tag">2 Players Required · 2 Phones as Tilt Controllers</span>
+      <a href="../" class="status" style="text-decoration:none;color:#fde68a;border-color:rgba(253,230,138,0.45);">← Portfolio</a>
+      <span id="sound-status" class="status sound status-bad">Click for sound</span>
+      <button id="btn-fullscreen" class="status fullscreen" hidden>Full screen</button>
+      <span id="server-status" class="status status-wait">Connecting to server…</span>
+    </header>
+
+    <!-- In-game numbers (top centre) -->
+    <div id="hud" class="hud" hidden>
+      <div class="hud-score"><span>SCORE</span><b id="hud-score">0</b></div>
+      <div class="hud-stats">
+        <div><span>DISTANCE</span><b id="hud-distance">0 m</b></div>
+        <div><span>TIME</span><b id="hud-time">0:00</b></div>
+        <div><span>RINGS</span><b id="hud-rings">0</b></div>
+        <div class="bonus"><span>BONUS</span><b id="hud-bonus">x1</b></div>
+      </div>
+      <div id="hud-team" class="hud-team"></div>
+    </div>
+
+    <div id="banner" class="banner" hidden></div>
+    <div class="popups"><span class="popup"></span><span class="popup"></span><span class="popup"></span><span class="popup"></span></div>
+    <div id="flash" class="flash"></div>
+
+    <!-- Waiting screen -->
+    <section id="intro" class="panel intro">
+      <h2>Fly through the city together!</h2>
+      <ul>
+        <li><b class="p1c">Player 1</b> steers left and right</li>
+        <li><b class="p2c">Player 2</b> climbs and dives</li>
+        <li>Fly through the <b class="ringc">golden rings</b>: +100 each</li>
+        <li>The longer you survive, the bigger your <b>bonus</b> (every 30 s)</li>
+        <li>Don't hit the buildings!</li>
+      </ul>
+      <p id="intro-status" class="intro-status">Scan the QR code with your phone to join!</p>
+      <div class="op">
+        <button id="btn-start" class="btn">Test flight (Enter)</button>
+      </div>
+      <!-- Only on the laptop: link to open the game screen on a tablet instead -->
+      <div id="screen-link" class="screen-link" hidden>
+        <div id="screen-qr" class="screen-qr"></div>
+        <div class="screen-text">
+          <b>Play on a tablet?</b>
+          <span>Scan this with the tablet, or open:</span>
+          <code id="screen-url"></code>
+        </div>
+      </div>
+    </section>
+
+    <div id="rotate-screen" class="rotate-screen" hidden>Turn the tablet sideways (landscape) for the game screen</div>
+
+    <!-- A phone dropped out during a run -->
+    <section id="pause" class="panel pause" hidden>
+      <h2>PAUSED</h2>
+      <p id="pause-who" class="pause-who"></p>
+      <p id="pause-left" class="pause-left"></p>
+    </section>
+
+    <!-- Leaderboard (waiting screen and results) -->
+    <section id="board" class="panel board">
+      <h2>TOP TEAMS</h2>
+      <ol id="board-rows" class="board-rows"></ol>
+      <p id="board-empty" class="small">No scores yet – be the first team!</p>
+      <p id="board-total" class="small"></p>
+    </section>
+
+    <!-- Results screen -->
+    <section id="results" class="panel results" hidden>
+      <h2 id="res-title">CRASHED!</h2>
+      <p id="res-team" class="res-team"></p>
+      <div class="final"><span>FINAL SCORE</span><b id="res-score">0</b></div>
+      <div class="res-grid">
+        <div><span>Distance</span><b id="res-distance">0 m</b></div>
+        <div><span>Time</span><b id="res-time">0:00</b></div>
+        <div><span>Rings</span><b id="res-rings">0</b></div>
+        <div><span>Bonus</span><b id="res-bonus">x1</b></div>
+      </div>
+      <p id="res-rank" class="res-rank"></p>
+      <p id="res-next" class="res-next"></p>
+      <p id="res-ready" class="small"></p>
+      <div class="op">
+        <button id="btn-again" class="btn">Fly again (Enter)</button>
+        <button id="btn-next" class="btn">Next team (N)</button>
+      </div>
+    </section>
+
+    <!-- Join panel: QR code + who is connected. Press Q to hide/show. -->
+    <aside id="lobby" class="panel lobby">
+      <div id="qr" class="qr"><span class="qr-wait">Preparing phone link…</span></div>
+      <div class="lobby-info">
+        <div class="label">Scan to join · Team code</div>
+        <div id="room-code" class="code">----</div>
+        <p id="link-status" class="small"></p>
+        <div class="chip p1" id="chip-steer">
+          <div class="chip-head"><span class="chip-role">P1 · STEERING</span><span class="chip-state" data-f="state"></span></div>
+          <div class="chip-name" data-f="name">Waiting…</div>
+          <div class="mini h"><div class="mini-fill" data-f="fill"></div><div class="mini-mid"></div></div>
+        </div>
+        <div class="chip p2" id="chip-climb">
+          <div class="chip-head"><span class="chip-role">P2 · ALTITUDE</span><span class="chip-state" data-f="state"></span></div>
+          <div class="chip-name" data-f="name">Waiting…</div>
+          <div class="mini h"><div class="mini-fill" data-f="fill"></div><div class="mini-mid"></div></div>
+        </div>
+        <button id="btn-new-room" class="btn">New code (N)</button>
+      </div>
+    </aside>
+
+    <!-- Test mode panel. Press T to hide/show. -->
+    <aside id="test-panel" class="panel test" hidden>
+      <h2>Test mode</h2>
+      <div class="iso" role="group" aria-label="Which controls are active">
+        <button data-iso="both" class="active">Both</button>
+        <button data-iso="steer">Steering only</button>
+        <button data-iso="climb">Altitude only</button>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><span>Steer</span><div class="bar"><div id="bar-steer" class="bar-fill p1"></div><div class="bar-mid"></div></div><b id="v-steer">0.00</b></div>
+        <div class="bar-row"><span>Climb</span><div class="bar"><div id="bar-climb" class="bar-fill p2"></div><div class="bar-mid"></div></div><b id="v-climb">0.00</b></div>
+      </div>
+      <dl>
+        <dt>Steer from</dt><dd id="t-steer-src">–</dd>
+        <dt>Climb from</dt><dd id="t-climb-src">–</dd>
+        <dt>Bank</dt><dd id="t-bank">–</dd>
+        <dt>Pitch</dt><dd id="t-pitch">–</dd>
+        <dt>Altitude</dt><dd id="t-alt">–</dd>
+        <dt>Side position</dt><dd id="t-side">–</dd>
+        <dt>Distance</dt><dd id="t-dist">–</dd>
+        <dt>Limits</dt><dd id="t-limits">–</dd>
+        <dt>FPS</dt><dd id="t-fps">–</dd>
+        <dt>Drawing</dt><dd id="t-calls">–</dd>
+        <dt>City chunk</dt><dd id="t-chunk">–</dd>
+        <dt>Route</dt><dd id="t-path">–</dd>
+        <dt>Graphics chip</dt><dd id="t-gpu" class="gpu">–</dd>
+      </dl>
+      <p class="keys">
+        <b>Keyboard:</b> ← → steer · ↑ ↓ climb/dive<br />
+        <b>1</b> both · <b>2</b> steering only · <b>3</b> altitude only<br />
+        <b>P</b> autopilot on/off (flies the safe route)<br />
+        <b>Enter</b> start / fly again · <b>Esc</b> back to waiting screen<br />
+        <b>N</b> next team (new QR code, frees both slots) · <b>M</b> sound on/off<br />
+        <b>Q</b> hide QR · <b>T</b> hide this panel
+      </p>
+    </aside>
+
+  </body>
+</html>

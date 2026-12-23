@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1530" />
+    <title>SKYLINE RUN · Phone Controller</title>
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script type="module" crossorigin src="../assets/play-WtlMFaEh.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/protocol-BmU-NIyd.js">
+    <link rel="stylesheet" crossorigin href="../assets/play-OMJUS__B.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="brand">SKYLINE RUN</span>
+      <span id="conn" class="pill pill-wait">Connecting…</span>
+    </header>
+
+    <!-- 1. Enter your name -->
+    <section id="screen-join" class="screen" hidden>
+      <h1 class="title">SKYLINE<br />RUN</h1>
+      <p class="lead">Fly the plane together with a friend!</p>
+      <label class="field">
+        <span>Team code</span>
+        <input id="room-input" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+      </label>
+      <label class="field">
+        <span>Your name</span>
+        <input id="name-input" maxlength="12" autocomplete="nickname" placeholder="e.g. Priya" />
+      </label>
+      <button id="btn-join" class="btn btn-primary">JOIN</button>
+      <p id="join-error" class="error" hidden></p>
+    </section>
+
+    <!-- 2. Messages: team full, game ended, opened in another tab... -->
+    <section id="screen-message" class="screen" hidden>
+      <h2 id="msg-title"></h2>
+      <p id="msg-text" class="lead"></p>
+      <button id="msg-button" class="btn btn-primary">TRY AGAIN</button>
+    </section>
+
+    <!-- 3. You are in a team -->
+    <section id="screen-player" class="screen" hidden>
+      <div id="role-card" class="role-card">
+        <div id="role-number" class="role-number">PLAYER 1</div>
+        <div id="role-title" class="role-title">STEERING</div>
+        <div id="role-name" class="role-name"></div>
+      </div>
+
+      <p id="teammate" class="teammate"></p>
+
+      <!-- During a run: big status (countdown / flying / paused) -->
+      <div id="phase-box" class="phase-box" hidden>
+        <div id="phase-big" class="phase-big"></div>
+        <div id="phase-small" class="phase-small"></div>
+      </div>
+
+      <!-- After a run: score, rank, PLAY AGAIN / FINISH -->
+      <div id="results-box" class="results-box" hidden>
+        <div class="res-label">FINAL SCORE</div>
+        <div id="p-score" class="res-score">0</div>
+        <div id="p-rank" class="res-rank"></div>
+        <div id="p-stats" class="res-stats"></div>
+        <button id="btn-again" class="btn btn-ready">PLAY AGAIN</button>
+        <p id="again-wait" class="ready-wait" hidden></p>
+        <p id="p-next" class="hint"></p>
+        <button id="btn-finish" class="btn btn-secondary">FINISH – let the next team play</button>
+      </div>
+
+      <div id="guide" class="guide">
+        <svg id="guide-steer" class="guide-art" viewBox="0 0 120 90" aria-hidden="true">
+          <path d="M22 30 A44 44 0 0 1 40 14" class="arrow" />
+          <path d="M98 30 A44 44 0 0 0 80 14" class="arrow" />
+          <polygon points="36,10 44,14 37,20" class="arrow-head" />
+          <polygon points="84,10 76,14 83,20" class="arrow-head" />
+          <rect x="44" y="20" width="32" height="58" rx="6" class="phone" />
+          <rect x="48" y="27" width="24" height="42" rx="2" class="screen-art" />
+        </svg>
+        <svg id="guide-climb" class="guide-art" viewBox="0 0 120 90" aria-hidden="true" hidden>
+          <line x1="20" y1="84" x2="100" y2="84" class="ground" />
+          <rect x="54" y="18" width="12" height="62" rx="4" class="phone" transform="rotate(-25 60 80)" />
+          <path d="M28 40 A40 40 0 0 1 52 14" class="arrow" />
+          <polygon points="50,9 58,14 50,19" class="arrow-head" />
+          <text x="6" y="56" class="guide-label">CLIMB</text>
+          <path d="M92 40 A40 40 0 0 0 74 18" class="arrow" />
+          <polygon points="77,13 70,20 78,24" class="arrow-head" />
+          <text x="84" y="56" class="guide-label">DIVE</text>
+        </svg>
+        <p id="guide-text" class="guide-text"></p>
+      </div>
+
+      <!-- Before motion/touch is chosen -->
+      <div id="setup" class="stack">
+        <button id="btn-motion" class="btn btn-primary">ENABLE MOTION CONTROL</button>
+        <button id="btn-touch" class="btn btn-secondary">Use touch controls instead</button>
+      </div>
+
+      <!-- Live controls -->
+      <div id="live" class="stack" hidden>
+        <div id="meter" class="meter">
+          <div class="meter-track"><div id="meter-fill" class="meter-fill"></div><div class="meter-mid"></div></div>
+          <div class="meter-labels"><span id="meter-neg">LEFT</span><span id="meter-pos">RIGHT</span></div>
+        </div>
+        <div id="meter-readout" class="readout">STRAIGHT</div>
+
+        <div id="touchpad" class="touchpad" hidden>
+          <div class="touch-thumb"></div>
+        </div>
+
+        <div id="tilt-tools" class="stack">
+          <button id="btn-calibrate" class="btn btn-primary pulse">CALIBRATE</button>
+          <p class="hint" id="calibrate-hint">Hold your phone comfortably, then tap CALIBRATE. That position becomes your neutral (zero) position.</p>
+          <label class="slider">
+            <span>Sensitivity <b id="sens-value">1.0×</b></span>
+            <input id="sens-input" type="range" min="0.5" max="2" step="0.1" value="1" />
+          </label>
+        </div>
+
+        <p id="mode-note" class="note" hidden></p>
+
+        <!-- Before the first run: READY (Player 1 can also name the team) -->
+        <div id="ready-box" class="stack" hidden>
+          <label id="team-field" class="field" hidden>
+            <span>Team name (optional)</span>
+            <input id="team-input" maxlength="16" autocomplete="off" placeholder="e.g. Sky Tigers" />
+          </label>
+          <button id="btn-ready" class="btn btn-ready">I'M READY</button>
+          <p id="ready-wait" class="ready-wait" hidden></p>
+        </div>
+        <p id="ready-error" class="error" hidden></p>
+
+        <button id="btn-switch" class="btn btn-secondary">Use touch controls instead</button>
+
+        <details id="details" class="details">
+          <summary>Test details</summary>
+          <dl>
+            <dt>Mode</dt><dd id="d-mode">–</dd>
+            <dt>Tilt from neutral</dt><dd id="d-tilt">–</dd>
+            <dt>Output</dt><dd id="d-out">–</dd>
+            <dt>Sensor beta / gamma</dt><dd id="d-raw">–</dd>
+            <dt>Sending</dt><dd id="d-rate">–</dd>
+            <dt>Delay (round trip)</dt><dd id="d-rtt">–</dd>
+          </dl>
+        </details>
+      </div>
+
+      <button id="btn-leave" class="btn btn-link">Leave team</button>
+    </section>
+
+    <div id="rotate-banner" class="rotate-banner" hidden>Please hold your phone upright (portrait)</div>
+    <div id="offline-banner" class="rotate-banner offline-banner" hidden>
+      Lost connection to the game. If it does not come back in a few seconds, scan the QR code on the big screen again.
+    </div>
+
+  </body>
+</html>

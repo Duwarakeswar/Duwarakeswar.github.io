@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IITK Simulator — Duwarakeswar D S</title>
+<style>
+:root{
+  --ink:#0C0F15; --panel:#141A25; --line:#2A3345;
+  --cream:#F4F0E6; --muted:#99A3B5; --marigold:#E9A63C;
+  --maxw:1180px;
+  --sans:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--cream);
+  font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto}
+a{color:var(--marigold);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+.wide{max-width:1500px;margin:0 auto;padding:0 32px}
+
+.kicker{font-size:12px;font-weight:650;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--marigold);margin:0 0 18px}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.022em;line-height:1.1}
+h2{font-size:clamp(30px,4.2vw,50px);margin-bottom:18px}
+h3{font-size:21px;letter-spacing:-.01em;margin-bottom:8px}
+.lead{font-size:clamp(18px,2vw,21px);color:#D8D3C6;max-width:62ch;margin:0 0 10px}
+p{margin:0 0 16px;color:#C9C4B8;max-width:68ch}
+.small{font-size:14.5px;color:var(--muted)}
+.cap{font-size:13px;letter-spacing:.04em;color:var(--muted);margin:12px 2px 0}
+
+section{padding:84px 0}
+section.tight{padding:56px 0}
+hr.rule{border:0;border-top:1px solid var(--line);margin:0}
+
+/* hero */
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.hero .shade{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(12,15,21,.72) 0%,rgba(12,15,21,.18) 38%,rgba(12,15,21,.92) 100%)}
+.hero .inner{position:relative;width:100%;padding-bottom:64px}
+.hero h1{font-size:clamp(46px,8.4vw,112px);letter-spacing:-.04em;line-height:.92}
+.hero h1 span{display:block;font-size:.17em;letter-spacing:.24em;font-weight:650;
+  color:var(--marigold);margin-bottom:20px;text-transform:uppercase}
+.hero .sub{font-size:clamp(17px,2vw,23px);color:#DCD7CA;margin-top:22px;max-width:46ch}
+.hero .meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+.tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#CFCABE;
+  border:1px solid rgba(244,240,230,.28);border-radius:999px;padding:7px 15px}
+.topbar{position:absolute;top:0;left:0;right:0;z-index:3;padding:26px 0}
+.topbar .wide{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#E6E1D5;font-weight:650}
+.topbar nav{display:flex;gap:26px;flex-wrap:wrap}
+.topbar nav a{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#B9B3A6}
+.topbar nav a:hover{color:var(--marigold)}
+
+/* layout */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.two figure,.three figure{display:flex;flex-direction:column;margin:0}
+.capbox{flex:1;padding:16px 20px 20px}
+.capbox p{margin:0}
+figure{margin:0}
+.frame{border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--panel)}
+.bleed{margin-top:40px}
+
+/* chapter list */
+.day{margin-top:40px;border-top:1px solid var(--line)}
+.day .row{display:grid;grid-template-columns:92px 1fr 1.3fr;gap:22px;align-items:baseline;
+  padding:15px 4px;border-bottom:1px solid var(--line)}
+.day .t{font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--marigold);font-variant-numeric:tabular-nums}
+.day .c{font-size:17px;font-weight:650;color:var(--cream)}
+.day .o{font-size:15px;color:var(--muted)}
+
+/* pull quote */
+.note{border-left:3px solid var(--marigold);padding:4px 0 4px 26px;margin-top:40px}
+.note p:last-child{margin-bottom:0}
+
+/* night band */
+.night{background:#070A10}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:84px 0 96px}
+.mailto{margin:26px 0 14px}
+.mailto a{font-size:clamp(22px,3.1vw,36px);font-weight:700;letter-spacing:-.02em;
+  color:var(--marigold);border-bottom:2px solid rgba(233,166,60,.4);padding-bottom:4px}
+.mailto a:hover{text-decoration:none;border-bottom-color:var(--marigold)}
+.credit{font-size:13.5px;color:#7F8899;line-height:1.75;margin-top:40px;max-width:70ch}
+
+/* Printing to PDF. Chrome drops background graphics unless this is set, and this page is cream text on a
+   near-black ground: without it every page comes out white on white. Sections also get room to break. */
+@media print{
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+  body{font-size:15px}
+  .topbar{display:none}
+  .hero{min-height:620px}
+  section{padding:40px 0;break-inside:avoid}
+  figure,.day .row,.note{break-inside:avoid}
+  h2{break-after:avoid}
+  .wide,.wrap{padding:0 28px}
+}
+
+@media (max-width:900px){
+  .two,.three{grid-template-columns:1fr}
+  .day .row{grid-template-columns:76px 1fr;row-gap:4px}
+  .day .o{grid-column:2}
+  .topbar nav{display:none}
+  section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wide">
+    <div class="brand">Duwarakeswar D S</div>
+    <nav>
+      <a href="#brief">Brief</a>
+      <a href="#campus">The campus</a>
+      <a href="#day">The day</a>
+      <a href="#dark">After dark</a>
+      <a href="#alive">Alive</a>
+    </nav>
+  </div>
+</div>
+
+<!-- ======================= HERO ======================= -->
+<header class="hero">
+  <img src="img/hero.jpg" alt="Cycling down a gulmohar-lined avenue inside the IIT Kanpur campus">
+  <div class="shade"></div>
+  <div class="inner">
+    <div class="wide">
+      <h1><span>Game design</span>IITK<br>SIMULATOR</h1>
+      <p class="sub">A fresher's first day at IIT Kanpur — from the main gate at 7 am
+         to freshers' night at the OAT. The whole campus, walkable.</p>
+      <div class="meta">
+        <span class="tag">Self-initiated portfolio game</span>
+        <span class="tag">Whole campus · one day</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ======================= BRIEF ======================= -->
+<section id="brief" class="tight">
+  <div class="wrap">
+    <p class="kicker">Self-initiated portfolio game</p>
+    <h2>Everyone remembers their first day.<br>Nobody can show you theirs.</h2>
+    <p class="lead">So I rebuilt the campus you walked into, and let someone else walk into it.</p>
+    <p>You arrive at the main gate at 7 am with a cycle, a phone full of texts from a senior called Ankit,
+      and ten places to reach before the OAT fills up at night. No combat, no score — the whole mechanic is
+      <em>finding your way</em>, which is exactly what the first day is.</p>
+  </div>
+
+  <div class="wide bleed">
+    <div class="two">
+      <figure class="frame">
+        <img src="img/gate_approach.jpg" alt="The approach to the main gate, the gantry sign reading Indian Institute of Technology Kanpur, with the railway crossing in the foreground">
+      </figure>
+      <figure class="frame">
+        <img src="img/gate_arch.jpg" alt="The main gate from inside, both lettered walls reading Indian Institute of Technology Kanpur in English and Hindi">
+      </figure>
+    </div>
+    <p class="cap">IIT Kanpur</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ======================= THE CAMPUS ======================= -->
+<section id="campus">
+  <div class="wrap">
+    <p class="kicker">The core idea</p>
+    <h2>Nothing in the campus is placed by hand.</h2>
+    <p class="lead">It is grown from real map data every time the game starts — the whole 1,055 acres,
+      in a few seconds.</p>
+    <p>Modelling a campus this size by hand is not a design project, it is data entry. So the roads,
+      buildings, footprints and water come straight out of the open map of the campus and are built into the
+      world as it loads. Change the map, and the campus changes. That one decision is what made the scope
+      possible at all — and it means the in-game map can never disagree with the place you are standing in.</p>
+  </div>
+
+  <div class="wide bleed">
+    <div class="two">
+      <figure class="frame">
+        <img src="img/aerial.jpg" alt="The whole generated campus seen from the air in daylight">
+        <div class="capbox"><p class="small">Every road, building and tree you can see is grown at launch.</p></div>
+      </figure>
+      <figure class="frame">
+        <img src="img/night_aerial.jpg" alt="The same campus from the air at night under stars, windows lit">
+        <div class="capbox"><p class="small">The same view at midnight. The windows light themselves as the clock runs.</p></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ======================= THE DAY ======================= -->
+<section id="day">
+  <div class="wrap">
+    <p class="kicker">Structure</p>
+    <h2>One day, ten places, in order.</h2>
+    <p class="lead">The clock runs while you ride. Chapters are timed to the hours a real first day keeps,
+      so the light, the crowds and the campus change around you as you go.</p>
+
+    <div class="day">
+      <div class="row"><div class="t">07:00</div><div class="c">Arrival</div><div class="o">Walk in through the Main Gate</div></div>
+      <div class="row"><div class="t">07:36</div><div class="c">The Shopping List</div><div class="o">A bucket, a mug and a lock at the Shopping Centre</div></div>
+      <div class="row"><div class="t">08:30</div><div class="c">Home for Four Years</div><div class="o">Find your room in the hall of residence</div></div>
+      <div class="row"><div class="t">09:48</div><div class="c">Orientation</div><div class="o">Get to the Main Auditorium</div></div>
+      <div class="row"><div class="t">11:24</div><div class="c">Logging In</div><div class="o">Collect your campus login at the Computer Centre</div></div>
+      <div class="row"><div class="t">12:54</div><div class="c">First Lecture</div><div class="o">Find your room in the Lecture Hall Complex</div></div>
+      <div class="row"><div class="t">15:00</div><div class="c">Library Card</div><div class="o">Get your card at the P K Kelkar Library</div></div>
+      <div class="row"><div class="t">16:24</div><div class="c">Check-up</div><div class="o">Your medical check-up at the Health Centre</div></div>
+      <div class="row"><div class="t">17:54</div><div class="c">Clubs</div><div class="o">The club stalls at the Students' Activity Centre</div></div>
+      <div class="row"><div class="t">19:54</div><div class="c">Freshers' Night</div><div class="o">The Open Air Theatre, and the day ends</div></div>
+    </div>
+
+    <div class="note">
+      <p>Guidance had to be light. A marker and a distance, a text from Ankit when you arrive, and a card
+        that names the place and tells you one true thing about it. Landmarks you find off the route are
+        kept in a list, so wandering is rewarded rather than punished.</p>
+    </div>
+  </div>
+
+  <div class="wide bleed">
+    <div class="three">
+      <figure class="frame"><img src="img/lm_sign.jpg" alt="A roadside sign pointing to the Computer Centre"><div class="capbox"><p class="small">Signs are how you navigate — readable from the road, at cycling speed.</p></div></figure>
+      <figure class="frame"><img src="img/lm_shops.jpg" alt="The Shopping Centre front with its cafes and awnings"><div class="capbox"><p class="small">The Shopping Centre: the first errand of the day.</p></div></figure>
+      <figure class="frame"><img src="img/ride_hud.jpg" alt="Riding down a tree-lined campus avenue with the objective panel, mini-map, distance marker and a text from Ankit on screen"><div class="capbox"><p class="small">The whole interface: objective, map, and the senior's text. Nothing else.</p></div></figure>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ======================= AFTER DARK ======================= -->
+<section id="dark" class="night">
+  <div class="wrap">
+    <p class="kicker">After dark</p>
+    <h2>The campus you get back<br>when the sun goes down.</h2>
+    <p class="lead">The sun moves on the clock all day. By the last chapter it has gone, the lamps are on,
+      the windows are lit and there is a sky full of stars over the hostels.</p>
+  </div>
+
+  <div class="wide bleed">
+    <figure class="frame">
+      <img src="img/night_road.jpg" alt="An empty campus road at night under a street lamp, stars and the moon overhead">
+    </figure>
+    <p class="cap">22:00. The ride back from the OAT is a different campus from the one you arrived in.</p>
+
+    <div class="two" style="margin-top:24px">
+      <figure class="frame">
+        <img src="img/night_hall.jpg" alt="A hall of residence at night, its windows lit, under a starry sky">
+        <div class="capbox"><p class="small">The halls at midnight — every lit window is somebody still awake.</p></div>
+      </figure>
+      <figure class="frame">
+        <img src="img/oat_crowd.jpg" alt="The crowd seated on the steps of the Open Air Theatre at night">
+        <div class="capbox"><p class="small">The OAT fills from the bottom up as the hour gets closer.</p></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ======================= ALIVE ======================= -->
+<section id="alive">
+  <div class="wrap">
+    <p class="kicker">Making it alive</p>
+    <h2>An empty campus is a model.<br>A busy one is a place.</h2>
+    <p class="lead">The first playable version was accurate and completely dead. Everything after that was
+      about putting people, weather and movement back into it.</p>
+  </div>
+
+  <div class="wide bleed">
+    <div class="three">
+      <figure class="frame">
+        <img src="img/group.jpg" alt="A group of students standing and talking beside a cycle stand">
+        <div class="capbox">
+          <h3>A campus with people on it</h3>
+          <p class="small">Students walking and cycling, groups standing and taking turns to talk, queues at
+            the mess, lecture halls that fill between classes.</p>
+        </div>
+      </figure>
+      <figure class="frame">
+        <img src="img/rain.jpg" alt="A car throwing up a sheet of water from a puddle in the rain">
+        <div class="capbox">
+          <h3>Weather you have to dodge</h3>
+          <p class="small">Rain, haze and storms, wet roads and monsoon puddles. A car hitting one soaks
+            whoever is standing near it — so people learn to step around them, and so do you.</p>
+        </div>
+      </figure>
+      <figure class="frame">
+        <img src="img/traffic.jpg" alt="A campus car shoved off its line after a collision">
+        <div class="capbox">
+          <h3>A road that pushes back</h3>
+          <p class="small">The traffic near you is real bodies with weight and grip. Not for spectacle:
+            until the road pushed back, riding through campus felt like riding through a photograph.</p>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ======================= FRESHERS' NIGHT ======================= -->
+<section id="finale" class="night">
+  <div class="wrap">
+    <p class="kicker">The last chapter</p>
+    <h2>Welcome to IIT Kanpur.</h2>
+    <p class="lead">Everything in the day points at one place: the Open Air Theatre at eight o'clock, with
+      the whole batch already on the steps.</p>
+  </div>
+
+  <div class="wide bleed">
+    <figure class="frame">
+      <img src="img/freshers.jpg" alt="The freshers' night stage, dancers performing under a lit sign reading Freshers' Night, Welcome to IIT Kanpur">
+    </figure>
+    <p class="cap">The one place in the game where you are meant to stop walking and just watch.</p>
+
+    <figure class="frame" style="margin-top:24px">
+      <img src="img/oat_bowl.jpg" alt="The whole Open Air Theatre bowl at night: the crowd seated on the steps, the lit Freshers' Night screen, and the hostel windows and stars above">
+    </figure>
+    <p class="cap">And then it is over, and the campus is yours.</p>
+  </div>
+</section>
+
+<!-- ======================= FOOTER ======================= -->
+<footer>
+  <div class="wrap">
+    <p class="kicker">Game developed by</p>
+    <h2>Duwarakeswar D S</h2>
+    <p class="lead">M.Des, IIT Kanpur · Game design, interaction design and product visualisation.</p>
+    <p class="mailto"><a href="mailto:dookiamudha002@gmail.com">dookiamudha002@gmail.com</a></p>
+    <p class="lead" style="margin-bottom:0">Contact me there, or send feedback on the game — I would like to hear it.</p>
+    <p class="credit">
+      <b>Credits</b><br>
+      Campus map data © OpenStreetMap contributors (ODbL). Buildings are simplified models.<br>
+      Motion references: freely licensed footage from Wikimedia Commons and Eadweard Muybridge's
+      animal sequences.
+    </p>
+    <p class="credit" style="margin-top:18px">An unofficial student design project. Not affiliated with IIT Kanpur.</p>
+  </div>
+</footer>
+
+</body>
+</html>
