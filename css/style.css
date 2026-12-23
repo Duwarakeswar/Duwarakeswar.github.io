@@ -294,44 +294,35 @@ button { font-family: inherit; cursor: pointer; }
   text-align: center;
   transition: transform 0.35s var(--ease-expo), border-color 0.28s, background 0.28s, box-shadow 0.35s;
 }
-.bp-item svg {
+.bp-sketch {
+  display: block;
   width: 100%;
-  max-width: 150px;
-  height: 104px;
-  overflow: visible;
+  max-width: 162px;
+  height: 106px;
+  background: rgba(238, 243, 248, 0.94);
+  -webkit-mask: var(--mask) center / contain no-repeat;
+  mask: var(--mask) center / contain no-repeat;
+  transition: background 0.28s var(--ease-expo), filter 0.28s, transform 0.35s var(--ease-expo);
 }
-.bp-item svg path,
-.bp-item svg rect,
-.bp-item svg circle,
-.bp-item svg ellipse,
-.bp-item svg line,
-.bp-item svg polyline {
-  fill: none;
-  stroke: rgba(237, 242, 248, 0.88);
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: stroke 0.28s var(--ease-expo), filter 0.28s;
+.bp-item:hover .bp-sketch {
+  background: var(--accent);
+  filter: drop-shadow(0 0 10px rgba(216, 172, 87, 0.55));
+  transform: scale(1.06);
 }
-.bp-item svg .bp-dim {
-  stroke: rgba(132, 180, 224, 0.55);
-  stroke-width: 1.1;
-  stroke-dasharray: 3 3;
+.bp-stamp {
+  display: inline-block;
+  width: 112px;
+  height: 44px;
+  background: rgba(238, 243, 248, 0.85);
+  -webkit-mask: url('../assets/blueprint/bp_eng_des.png') left center / contain no-repeat;
+  mask: url('../assets/blueprint/bp_eng_des.png') left center / contain no-repeat;
+  flex-shrink: 0;
 }
 .bp-item:hover {
   transform: translateY(-5px);
   border-color: var(--accent);
   background: rgba(216, 172, 87, 0.10);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
-}
-.bp-item:hover svg path,
-.bp-item:hover svg rect,
-.bp-item:hover svg circle,
-.bp-item:hover svg ellipse,
-.bp-item:hover svg line,
-.bp-item:hover svg polyline {
-  stroke: var(--accent);
-  filter: drop-shadow(0 0 6px rgba(216, 172, 87, 0.45));
 }
 .bp-label {
   font-family: var(--mono);

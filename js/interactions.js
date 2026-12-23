@@ -376,18 +376,18 @@
       kicker: 'Game Design · Accessible Interaction · Illuminati Games',
       title: 'The Last Login — Hands-Free Eye-Tracked Game',
       lead: 'Built completely without keyboard, mouse, or controller. Using Unity and a Tobii eye tracker, every gaze fixation becomes the sole storytelling and puzzle-solving tool — turning an accessibility constraint into an intimate retro-desktop thriller.',
-      pdf: 'files/The-Last-Login.pdf',
+      pdf: 'files/The-Last-Login-Portfolio.pdf',
       specs: [
         { k: 'Input Constraint', v: '100% eye-gaze only (zero hand input)' },
         { k: 'Tech Stack', v: 'Unity · Tobii Eye Tracker · Retro UI' },
         { k: 'Design Principle', v: 'Accessibility as the core narrative mechanic' },
       ],
       gallery: [
-        { src: 'assets/work/ll-1.jpg', cap: '01 · Atmosphere — CRT desktop world framed around gaze focus' },
-        { src: 'assets/work/ll-2.jpg', cap: '02 · Gameplay — Dwell-time triggers tuned to eliminate eye fatigue' },
-        { src: 'assets/work/ll-3.jpg', cap: '03 · Gaze UI — High-contrast target hierarchy for reliable eye tracking' },
-        { src: 'assets/work/ll-4.jpg', cap: '04 · Narrative — Unfolding clues discovered purely by where you look' },
-        { src: 'assets/work/ll-5.jpg', cap: '05 · Final Prototype — Tested hands-free end-to-end' },
+        { src: 'assets/work/ll-1.jpg', cap: '01 · Exhibition Setup — CRT desk built to match the 1999 in-game room' },
+        { src: 'assets/work/ll-2.jpg', cap: '02 · Live Playtesting — Visitors played hands-free without instructions' },
+        { src: 'assets/work/ll-3.jpg', cap: '03 · BIOS Boot Screen — "EYES DETECTED": the only input device it finds is the player' },
+        { src: 'assets/work/ll-4.jpg', cap: '04 · Hardware Rig — Tobii eye-tracker bar mounted beneath the display' },
+        { src: 'assets/work/ll-5.jpg', cap: '05 · 1999 In-Game World — Atmospheric rainy street explored purely through gaze' },
       ],
     },
   };
@@ -436,7 +436,7 @@
   dClose && dClose.addEventListener('click', closeDrawer);
   backdrop && backdrop.addEventListener('click', closeDrawer);
 
-  // ==================== 11. CAROUSELS ====================
+  // ==================== 11. CAROUSELS (WITH OPTIONAL 5S AUTO-SLIDE & PAUSE ON HOVER) ====================
   document.querySelectorAll('[data-carousel]').forEach((el) => {
     const track = el.querySelector('.track');
     const slides = el.querySelectorAll('.slide');
@@ -445,12 +445,15 @@
     const next = el.querySelector('.next');
     if (!track || slides.length < 2) return;
     let i = 0;
+    const delay = Number(el.dataset.autoplay || 0);
+    let timer = null;
+    let paused = false;
 
     const dots = Array.from(slides, (_, idx) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('aria-label', `Slide ${idx + 1}`);
-      b.addEventListener('click', () => go(idx));
+      b.addEventListener('click', () => { go(idx); restartAuto(); });
       dotsWrap.appendChild(b);
       return b;
     });
@@ -460,8 +463,20 @@
       track.style.transform = `translate3d(-${i * 100}%,0,0)`;
       dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
     }
-    prev && prev.addEventListener('click', () => go(i - 1));
-    next && next.addEventListener('click', () => go(i + 1));
+
+    function restartAuto() {
+      if (!delay) return;
+      clearInterval(timer);
+      timer = setInterval(() => { if (!paused) go(i + 1); }, delay);
+    }
+
+    prev && prev.addEventListener('click', () => { go(i - 1); restartAuto(); });
+    next && next.addEventListener('click', () => { go(i + 1); restartAuto(); });
+    if (delay) {
+      el.addEventListener('pointerenter', () => { paused = true; });
+      el.addEventListener('pointerleave', () => { paused = false; });
+      restartAuto();
+    }
     go(0);
   });
 
