@@ -1,6 +1,10 @@
 /**
  * Duwarakeswar D S — Nocturne Interactive Portfolio Engine
- * Distilled Lateral-Thinking Illusions + Cinematic Smart Cooker Stage
+ * - Working Keyboard Shift + Pointer Glide Dual-Perspective Refraction Pill
+ * - 5-Tweak Label Style Preview Switcher
+ * - Hero Living Spotlight & Dynamic Cast-Shadow Typography
+ * - Smart Cooker 36-Frame Spring-Damped Exploded Choreography
+ * - RUGGED X-Ray Lens, Last Login Carousel, 3D Product Films Cinema
  */
 (function () {
   'use strict';
@@ -21,7 +25,18 @@
     });
   }
 
-  // ==================== 2. CUSTOM INERTIA CURSOR FOLLOWER ====================
+  // ==================== 2. 5-TWEAK LABEL STYLE SWITCHER ====================
+  const dockBtns = document.querySelectorAll('[data-set-label]');
+  dockBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      const style = btn.dataset.setLabel;
+      document.documentElement.setAttribute('data-label-style', style);
+      dockBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      chime(idx);
+    });
+  });
+
+  // ==================== 3. CUSTOM INERTIA CURSOR FOLLOWER ====================
   const cursorRing = document.getElementById('cursor-ring');
   const cursorLabel = document.getElementById('cursor-label');
   if (cursorRing && window.matchMedia('(hover: hover)').matches) {
@@ -50,7 +65,7 @@
     requestAnimationFrame(cursorTick);
   }
 
-  // ==================== 3. SCROLL REVEAL + MOIRE SHUTTER PARALLAX ====================
+  // ==================== 4. SCROLL REVEAL + MOIRE SHUTTER PARALLAX ====================
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
@@ -70,12 +85,11 @@
   if (filmsSec) {
     window.addEventListener('scroll', () => {
       const rect = filmsSec.getBoundingClientRect();
-      const shift = rect.top * 0.18;
-      filmsSec.style.setProperty('--moire-x', shift.toFixed(1) + 'px');
+      filmsSec.style.setProperty('--moire-x', (rect.top * 0.18).toFixed(1) + 'px');
     }, { passive: true });
   }
 
-  // ==================== 4. HERO: FUKUDA SPOTLIGHT & CAST-SHADOW TYPOGRAPHY ====================
+  // ==================== 5. HERO: FUKUDA SPOTLIGHT & CAST-SHADOW TYPOGRAPHY ====================
   const heroStage = document.getElementById('hero-stage');
   const heroAngleVal = document.getElementById('hero-angle-val');
   if (heroStage) {
@@ -90,7 +104,6 @@
       hy += (thy - hy) * 0.09;
       heroStage.style.setProperty('--hx', hx.toFixed(1) + '%');
       heroStage.style.setProperty('--hy', hy.toFixed(1) + '%');
-      // Cast shadow opposite the spotlight!
       const sx = ((50 - hx) / 50) * 10;
       const sy = ((50 - hy) / 50) * 8;
       heroStage.style.setProperty('--sx', sx.toFixed(1) + 'px');
@@ -105,195 +118,96 @@
     requestAnimationFrame(heroTick);
   }
 
-  // ==================== 5. OPTICAL DUAL-PERSPECTIVE REFRACTION BAR ====================
+  // ==================== 6. DUAL-PERSPECTIVE REFRACTION PILL (HOLD SHIFT + MOVE, GLIDE, OR CLICK) ====================
   const refractWrap = document.getElementById('refract-bar');
-  if (refractWrap) {
-    const setRx = (pct) => refractWrap.style.setProperty('--rx', Math.max(0, Math.min(100, pct)).toFixed(1) + '%');
+  const refractTrack = document.getElementById('refract-track');
+  const refractHint = document.getElementById('refract-hint');
+  if (refractWrap && refractTrack) {
+    let curRx = 50;
+    let targetRx = 50;
+    let shiftDown = false;
+    let draggingPill = false;
+
+    const setFromTrackX = (clientX) => {
+      const r = refractTrack.getBoundingClientRect();
+      targetRx = Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100));
+    };
+
+    // Direct pointer glide / drag over the pill
+    refractWrap.addEventListener('pointerenter', (e) => {
+      refractWrap.classList.add('shifting');
+      setFromTrackX(e.clientX);
+    });
+    refractWrap.addEventListener('pointerdown', (e) => {
+      draggingPill = true;
+      refractWrap.classList.add('shifting');
+      setFromTrackX(e.clientX);
+    });
     refractWrap.addEventListener('pointermove', (e) => {
-      const r = refractWrap.getBoundingClientRect();
-      setRx(((e.clientX - r.left) / r.width) * 100);
+      setFromTrackX(e.clientX);
+    });
+    refractWrap.addEventListener('pointerleave', () => {
+      if (!shiftDown && !draggingPill) refractWrap.classList.remove('shifting');
     });
     refractWrap.addEventListener('click', () => {
-      const cur = parseFloat(getComputedStyle(refractWrap).getPropertyValue('--rx')) || 50;
-      setRx(cur > 50 ? 12 : 88);
+      targetRx = targetRx > 50 ? 0 : 100;
       chime(2);
     });
-    setRx(52);
+
+    // Keyboard Shift + mouse move ANYWHERE on the page!
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Shift' && !shiftDown) {
+        shiftDown = true;
+        refractWrap.classList.add('shifting');
+        if (refractHint) refractHint.textContent = 'SHIFT ACTIVE · MOVE ⇄';
+        // Immediately shift cleanly to reveal Product Designer side if near middle
+        if (targetRx > 35 && targetRx < 65) targetRx = 100;
+        chime(1);
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'Shift') {
+        shiftDown = false;
+        if (!draggingPill) refractWrap.classList.remove('shifting');
+        if (refractHint) refractHint.textContent = 'HOLD SHIFT / GLIDE ⇄';
+      }
+    });
+    window.addEventListener('pointerup', () => {
+      draggingPill = false;
+      if (!shiftDown) refractWrap.classList.remove('shifting');
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (shiftDown) {
+        // Map full viewport width (with comfortable margins) smoothly to 0..100%
+        const frac = (e.clientX / window.innerWidth) * 100;
+        targetRx = Math.max(0, Math.min(100, frac));
+      } else if (draggingPill) {
+        setFromTrackX(e.clientX);
+      }
+    });
+
+    function refractTick() {
+      curRx += (targetRx - curRx) * 0.16;
+      refractTrack.style.setProperty('--rx', curRx.toFixed(2) + '%');
+      requestAnimationFrame(refractTick);
+    }
+    requestAnimationFrame(refractTick);
   }
 
-  // ==================== 6. SUBTLE 3D PERSPECTIVE TILT (GIST OF SUGIHARA) ====================
+  // ==================== 7. SUBTLE 3D PERSPECTIVE TILT ====================
   document.querySelectorAll('[data-tilt]').forEach((el) => {
     el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
       const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
       const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      el.style.transform = `perspective(1200px) rotateY(${(nx * 2.8).toFixed(2)}deg) rotateX(${(-ny * 2.2).toFixed(2)}deg)`;
+      el.style.transform = `perspective(1200px) rotateY(${(nx * 2.6).toFixed(2)}deg) rotateX(${(-ny * 2.0).toFixed(2)}deg)`;
     });
     el.addEventListener('pointerleave', () => {
       el.style.transform = 'perspective(1200px) rotateY(0deg) rotateX(0deg)';
     });
   });
 
-  // ==================== 7. SMART COOKER CINEMATIC 4-MODE STAGE ====================
-  const scTabs = document.querySelectorAll('.sc-tab');
-  const scPanels = document.querySelectorAll('.sc-panel');
-  scTabs.forEach((tab, idx) => {
-    tab.addEventListener('click', () => {
-      const target = tab.dataset.panel;
-      scTabs.forEach((t) => t.classList.toggle('active', t === tab));
-      scPanels.forEach((p) => p.classList.toggle('active', p.id === target));
-      chime(idx);
-    });
-  });
-
-  // 7A. Spring-Damped Laser Reframe + Live Morphing Telemetry
-  const reframeBox = document.getElementById('reframe-box');
-  if (reframeBox) {
-    let curSplit = 48, targetSplit = 48, dragging = false;
-    const mIf = document.getElementById('m-interface');
-    const mDisp = document.getElementById('m-display');
-    const mSens = document.getElementById('m-sensing');
-
-    const updateFromX = (clientX) => {
-      const r = reframeBox.getBoundingClientRect();
-      targetSplit = Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100));
-    };
-    reframeBox.addEventListener('pointerdown', (e) => { dragging = true; updateFromX(e.clientX); });
-    window.addEventListener('pointerup', () => { dragging = false; });
-    reframeBox.addEventListener('pointermove', (e) => { if (dragging || e.buttons === 0) updateFromX(e.clientX); });
-
-    document.querySelectorAll('[data-reframe-preset]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-reframe-preset]').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        targetSplit = Number(btn.dataset.reframePreset);
-        chime(1);
-      });
-    });
-
-    function reframeTick() {
-      curSplit += (targetSplit - curSplit) * 0.14;
-      reframeBox.style.setProperty('--split', curSplit.toFixed(2) + '%');
-      if (mIf && mDisp && mSens) {
-        if (curSplit > 72) {
-          mIf.textContent = '26 Membrane Buttons';
-          mDisp.textContent = 'Flat 7-Segment LED';
-          mSens.textContent = 'Blind Manual Timer';
-        } else if (curSplit < 28) {
-          mIf.textContent = '1 Tactile Rotary Dial';
-          mDisp.textContent = '33.5° Anti-Glare OLED';
-          mSens.textContent = '5 Active Sensors';
-        } else {
-          mIf.textContent = '26 Buttons → 1 Tactile Dial';
-          mDisp.textContent = 'Flat 7-Seg → 33.5° OLED';
-          mSens.textContent = 'Blind Timer → 5 Sensors';
-        }
-      }
-      requestAnimationFrame(reframeTick);
-    }
-    requestAnimationFrame(reframeTick);
-  }
-
-  // 7B. X-Ray Optical Loupe + Live Sensor Pin Discovery (Smart Cooker & RUGGED)
-  document.querySelectorAll('[data-xray]').forEach((stage) => {
-    const radius = Number(stage.dataset.radius || 115);
-    const pins = Array.from(stage.querySelectorAll('.xray-pin'));
-    let x = 200, y = 200, tx = 200, ty = 200, active = false;
-
-    stage.addEventListener('pointerenter', (e) => {
-      const r = stage.getBoundingClientRect();
-      x = tx = e.clientX - r.left;
-      y = ty = e.clientY - r.top;
-      active = true;
-      stage.classList.add('scanning');
-      stage.style.setProperty('--xr', radius + 'px');
-    });
-    stage.addEventListener('pointermove', (e) => {
-      const r = stage.getBoundingClientRect();
-      tx = e.clientX - r.left;
-      ty = e.clientY - r.top;
-      active = true;
-      stage.classList.add('scanning');
-      stage.style.setProperty('--xr', radius + 'px');
-    });
-    stage.addEventListener('pointerleave', () => {
-      active = false;
-      stage.classList.remove('scanning');
-      stage.style.setProperty('--xr', '0px');
-      pins.forEach((p) => p.classList.remove('lit'));
-    });
-
-    function xrayTick() {
-      if (active) {
-        x += (tx - x) * 0.22;
-        y += (ty - y) * 0.22;
-        stage.style.setProperty('--xx', x.toFixed(1) + 'px');
-        stage.style.setProperty('--xy', y.toFixed(1) + 'px');
-        if (pins.length) {
-          const r = stage.getBoundingClientRect();
-          pins.forEach((pin, idx) => {
-            const px = (Number(pin.dataset.px) / 100) * r.width;
-            const py = (Number(pin.dataset.py) / 100) * r.height;
-            const near = Math.hypot(x - px, y - py) < radius * 1.12;
-            if (near && !pin.classList.contains('lit')) chime(idx);
-            pin.classList.toggle('lit', near);
-          });
-        }
-      }
-      requestAnimationFrame(xrayTick);
-    }
-    requestAnimationFrame(xrayTick);
-  });
-
-  // 7C. 8-Colorway Liquid Radial Iris Transition + Adaptive Ambient Halo
-  const flagship = document.getElementById('sc-flagship');
-  const cmfBaseImg = document.getElementById('cmf-base-img');
-  const cmfIncLayer = document.getElementById('cmf-incoming-layer');
-  const cmfIncImg = document.getElementById('cmf-incoming-img');
-  const cmfTitle = document.getElementById('cmf-active-name');
-  const cmfTag = document.getElementById('cmf-stage-tag');
-
-  if (cmfBaseImg && cmfIncLayer && cmfIncImg) {
-    let irisTimer = null;
-    document.querySelectorAll('.swatch-btn').forEach((btn, idx) => {
-      btn.addEventListener('click', () => {
-        if (btn.classList.contains('active')) return;
-        document.querySelectorAll('.swatch-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const src = btn.dataset.src;
-        const name = btn.dataset.name;
-        const tone = btn.dataset.tone;
-        const num = btn.dataset.num;
-        const halo = btn.dataset.halo;
-
-        if (flagship && halo) flagship.style.setProperty('--sc-halo', halo);
-        if (cmfTitle) cmfTitle.textContent = name;
-        if (cmfTag) cmfTag.textContent = `${num} · ${name.toUpperCase()} · ${tone.toUpperCase()}`;
-
-        // Radial iris origin alternates subtly for organic flow
-        const ox = 25 + ((idx * 19) % 55);
-        const oy = 30 + ((idx * 23) % 45);
-        cmfIncLayer.classList.remove('expand');
-        cmfIncLayer.style.setProperty('--ix', ox + '%');
-        cmfIncLayer.style.setProperty('--iy', oy + '%');
-
-        cmfIncImg.onload = () => {
-          void cmfIncLayer.offsetWidth; // trigger reflow
-          cmfIncLayer.classList.add('expand');
-          clearTimeout(irisTimer);
-          irisTimer = setTimeout(() => {
-            cmfBaseImg.src = src;
-            cmfIncLayer.classList.remove('expand');
-          }, 740);
-        };
-        cmfIncImg.src = src;
-        chime(idx);
-      });
-    });
-  }
-
-  // 7D. Spring-Damped 36-Frame Exploded Choreography + Callout Pins + Auto-Explode
+  // ==================== 8. SMART COOKER 36-FRAME SPRING-DAMPED EXPLODED CHOREOGRAPHY ====================
   const expStage = document.getElementById('explode-stage');
   const expImg = document.getElementById('explode-img');
   const expRange = document.getElementById('explode-range');
@@ -357,7 +271,46 @@
     requestAnimationFrame(explodeTick);
   }
 
-  // ==================== 8. CAROUSELS ====================
+  // ==================== 9. X-RAY OPTICAL LOUPE (RUGGED CARD) ====================
+  document.querySelectorAll('[data-xray]').forEach((stage) => {
+    const radius = Number(stage.dataset.radius || 106);
+    let x = 200, y = 200, tx = 200, ty = 200, active = false;
+
+    stage.addEventListener('pointerenter', (e) => {
+      const r = stage.getBoundingClientRect();
+      x = tx = e.clientX - r.left;
+      y = ty = e.clientY - r.top;
+      active = true;
+      stage.classList.add('scanning');
+      stage.style.setProperty('--xr', radius + 'px');
+    });
+    stage.addEventListener('pointermove', (e) => {
+      const r = stage.getBoundingClientRect();
+      tx = e.clientX - r.left;
+      ty = e.clientY - r.top;
+      active = true;
+      stage.classList.add('scanning');
+      stage.style.setProperty('--xr', radius + 'px');
+    });
+    stage.addEventListener('pointerleave', () => {
+      active = false;
+      stage.classList.remove('scanning');
+      stage.style.setProperty('--xr', '0px');
+    });
+
+    function xrayTick() {
+      if (active) {
+        x += (tx - x) * 0.22;
+        y += (ty - y) * 0.22;
+        stage.style.setProperty('--xx', x.toFixed(1) + 'px');
+        stage.style.setProperty('--xy', y.toFixed(1) + 'px');
+      }
+      requestAnimationFrame(xrayTick);
+    }
+    requestAnimationFrame(xrayTick);
+  });
+
+  // ==================== 10. CAROUSELS ====================
   document.querySelectorAll('[data-carousel]').forEach((el) => {
     const track = el.querySelector('.track');
     const slides = el.querySelectorAll('.slide');
@@ -386,7 +339,7 @@
     go(0);
   });
 
-  // ==================== 9. 3D PRODUCT FILMS HOVER PREVIEW & LIGHTBOX ====================
+  // ==================== 11. 3D PRODUCT FILMS HOVER PREVIEW & LIGHTBOX ====================
   const lightbox = document.getElementById('film-lightbox');
   const lbVideo = document.getElementById('lightbox-video');
   const lbTitle = document.getElementById('lightbox-title');
@@ -418,7 +371,7 @@
   lightbox && lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
-  // ==================== 10. OUTSIDE-THE-BOX CONTACT FRAME ====================
+  // ==================== 12. OUTSIDE-THE-BOX CONTACT FRAME ====================
   const outFrame = document.getElementById('outside-frame');
   const outTag = document.getElementById('outside-tag');
   if (outFrame) {
@@ -430,9 +383,5 @@
       outFrame.classList.remove('breached');
       if (outTag) outTag.textContent = 'Think Outside the Frame';
     });
-  }
-  // ==================== 11. INIT ELASTIC GUITAR DIVIDERS & PLAYABLE FRETBOARD ====================
-  if (typeof window.initGuitarInteractions === 'function') {
-    window.initGuitarInteractions();
   }
 })();

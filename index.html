@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-label-style="1">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,6 +15,16 @@
 <!-- Custom Inertia Cursor Follower -->
 <div id="cursor-ring" class="cursor-ring" aria-hidden="true">
   <span id="cursor-label" class="cursor-label"></span>
+</div>
+
+<!-- Floating 5-Tweak Label Style Selector (for testing & finalising) -->
+<div class="label-tweak-dock" role="group" aria-label="Preview 5 label text tweaks">
+  <span class="dock-title">Label Style</span>
+  <button class="dock-btn active" data-set-label="1" type="button" title="1 · Capsule Tags">1 · Pills</button>
+  <button class="dock-btn" data-set-label="2" type="button" title="2 · Swiss Index Line">2 · Index</button>
+  <button class="dock-btn" data-set-label="3" type="button" title="3 · Technical Brackets">3 · Spec</button>
+  <button class="dock-btn" data-set-label="4" type="button" title="4 · Signal Dot Sans">4 · Dot</button>
+  <button class="dock-btn" data-set-label="5" type="button" title="5 · Kinetic Underline">5 · Kinetic</button>
 </div>
 
 <header class="site-header">
@@ -38,7 +48,6 @@
 
   <!-- ==================== HERO: LIVING FUKUDA SPOTLIGHT & CAST-SHADOW TYPOGRAPHY ==================== -->
   <section id="hero-stage" class="hero-wrap" aria-labelledby="hero-name">
-    <!-- Subtle 9-dot registration motif (Gist of Illusion 4) -->
     <div class="hero-reg-dots" aria-hidden="true">
       <span></span><span></span><span></span>
       <span></span><span></span><span></span>
@@ -49,14 +58,14 @@
       <p class="hero-meta">Master of Design · IIT Kanpur · Industrial &amp; Product Design</p>
       <h1 id="hero-name" class="hero-name">Duwarakeswar D&nbsp;S</h1>
 
-      <!-- Optical Dual-Perspective Refraction Pill -->
-      <div id="refract-bar" class="refract-wrap" data-cursor="SHIFT" title="Move cursor across to refract perspective">
-        <div class="refract-track">
+      <!-- Optical Dual-Perspective Refraction Pill (works with cursor glide, click, OR holding keyboard Shift + move!) -->
+      <div id="refract-bar" class="refract-wrap" data-cursor="SHIFT" title="Glide across, click, or hold Shift key + move mouse">
+        <div id="refract-track" class="refract-track">
           <span class="refract-base">MECHANICAL ENGINEER · CONSTRAINT</span>
           <span class="refract-reveal" aria-hidden="true">PRODUCT DESIGNER · OPPORTUNITY</span>
           <span class="refract-glass" aria-hidden="true"></span>
         </div>
-        <span class="refract-hint">SHIFT ⇄</span>
+        <span id="refract-hint" class="refract-hint">HOLD SHIFT / GLIDE ⇄</span>
       </div>
 
       <div class="hero-bottom-row">
@@ -77,13 +86,7 @@
     </div>
   </section>
 
-  <!-- Elastic Guitar-String Divider 1 -->
-  <div class="guitar-divider" data-string="0" data-theme="dark" data-cursor="PLUCK" title="Glide across or click to pluck acoustic string">
-    <canvas></canvas>
-    <span class="str-hint">♪ Pluck string</span>
-  </div>
-
-  <!-- ==================== SELECTED WORK + CINEMATIC SMART COOKER STAGE ==================== -->
+  <!-- ==================== SELECTED WORK + SMART COOKER EXPLODED STAGE ==================== -->
   <section id="work" class="section-work" aria-labelledby="work-h">
     <div class="container">
       <div class="sec-head reveal">
@@ -91,159 +94,39 @@
         <span class="sec-sub">Interactive Hardware · CMF · Tactile Ergonomics</span>
       </div>
 
-      <!-- CINEMATIC SMART COOKER FLAGSHIP STAGE -->
+      <!-- FLAGSHIP SMART COOKER: EXPLODED VIEW ONLY -->
       <article id="sc-flagship" class="sc-flagship reveal">
         <div class="sc-top">
           <div>
-            <div class="sc-eyebrow">Flagship Case Study · Product Design Studio · HMI · CMF · CGI</div>
+            <div class="kicker-tags" data-idx="01">
+              <span>Flagship Case Study</span>
+              <span>Product Design Studio</span>
+              <span>HMI</span>
+              <span>CMF</span>
+              <span>CGI</span>
+            </div>
             <h3 class="sc-title">SMART COOKER <span>Electric Pressure Cooker</span></h3>
           </div>
-          <div class="sc-tabs" role="tablist" aria-label="Smart Cooker interactive modes">
-            <button class="sc-tab active" data-panel="panel-reframe" type="button">1 · Reframe</button>
-            <button class="sc-tab" data-panel="panel-xray" type="button">2 · X-Ray</button>
-            <button class="sc-tab" data-panel="panel-cmf" type="button">3 · 8 CMF</button>
-            <button class="sc-tab" data-panel="panel-explode" type="button">4 · Explode</button>
+          <span class="explode-pill-badge">INTERACTIVE 36-FRAME EXPLODED VIEW</span>
+        </div>
+
+        <div class="tilt-frame" data-tilt>
+          <div id="explode-stage" class="explode-stage" data-cursor="SCRUB" title="Drag horizontally to scrub exploded assembly">
+            <img id="explode-img" src="assets/interactive/explode/f_01.webp" alt="Smart Cooker interactive exploded assembly" />
+            <!-- Floating Sub-Assembly Callouts (appear progressively as explosion unfolds) -->
+            <span class="exp-callout" data-min="28" style="left:65%;top:15%;"><b>1</b>Steam Release Valve</span>
+            <span class="exp-callout" data-min="42" style="left:30%;top:28%;"><b>2</b>Locking Lid &amp; Silicone Seal</span>
+            <span class="exp-callout" data-min="56" style="left:70%;top:44%;"><b>3</b>PTFE-Free Ceramic Inner Pot</span>
+            <span class="exp-callout" data-min="70" style="left:28%;top:64%;"><b>4</b>33.5° Anti-Glare OLED Fascia</span>
+            <span class="exp-callout" data-min="82" style="left:68%;top:79%;"><b>5</b>Single Tactile Rotary Dial</span>
           </div>
         </div>
 
-        <div class="sc-stage-deck">
-
-          <!-- MODE 1: SPRING-DAMPED LASER REFRAME + LIVE MORPHING TELEMETRY -->
-          <div id="panel-reframe" class="sc-panel active">
-            <div class="tilt-frame" data-tilt>
-              <div id="reframe-box" class="reframe-box" data-cursor="DRAG">
-                <img src="assets/interactive/sc_before.webp" alt="Baseline Wonderchef Nutri-Pot with 26 buttons" />
-                <div class="reframe-after-wrap">
-                  <img src="assets/interactive/sc_after.webp" alt="Redesigned Smart Cooker with 33.5 degree OLED and single knob" />
-                </div>
-                <div class="reframe-divider"><div class="reframe-knob">⇄</div></div>
-                <span class="reframe-pill left">Conventional · 26 buttons &amp; blind heat</span>
-                <span class="reframe-pill right">Lateral · 1 knob · 33.5° OLED · 5 sensors</span>
-              </div>
-            </div>
-
-            <div class="reframe-metrics">
-              <div class="metric-pill">
-                <span class="metric-k">Interface</span>
-                <span id="m-interface" class="metric-v">26 Buttons → 1 Tactile Dial</span>
-              </div>
-              <div class="metric-pill">
-                <span class="metric-k">Readability</span>
-                <span id="m-display" class="metric-v">Flat 7-Seg → 33.5° Anti-Glare OLED</span>
-              </div>
-              <div class="metric-pill">
-                <span class="metric-k">Intelligence</span>
-                <span id="m-sensing" class="metric-v">Blind Timer → 5 Active Sensors</span>
-              </div>
-            </div>
-
-            <div class="reframe-controls">
-              <div class="reframe-toggle-group">
-                <button class="mini-btn" data-reframe-preset="100" type="button">Conventional</button>
-                <button class="mini-btn active" data-reframe-preset="48" type="button">Split View</button>
-                <button class="mini-btn" data-reframe-preset="0" type="button">Lateral Redesign</button>
-              </div>
-              <span class="sec-sub">Sweep smoothly across frame to compare</span>
-            </div>
-          </div>
-
-          <!-- MODE 2: X-RAY OPTICAL LOUPE WITH LIVE SENSOR PINS -->
-          <div id="panel-xray" class="sc-panel">
-            <div class="tilt-frame" data-tilt>
-              <div id="sc-xray" class="xray-stage" data-xray data-radius="124" data-cursor="X-RAY">
-                <img src="assets/interactive/sc_surface.webp" alt="Smart Cooker exterior surface" />
-                <img class="xray-under" src="assets/interactive/sc_xray_sensors.webp" alt="Internal sensor architecture of Smart Cooker" />
-                <div class="xray-ring"></div>
-
-                <!-- 5 Real Sensor Telemetry Pins (illuminate when loupe sweeps nearby!) -->
-                <span class="xray-pin" style="left:48%;top:19%;" data-px="48" data-py="19">1 · Steam Vent Actuator</span>
-                <span class="xray-pin" style="left:60%;top:31%;" data-px="60" data-py="31">2 · Lid-Lock Hall Sensor</span>
-                <span class="xray-pin" style="left:36%;top:48%;" data-px="36" data-py="48">3 · NTC Thermal Probe</span>
-                <span class="xray-pin" style="left:64%;top:62%;" data-px="64" data-py="62">4 · Pressure Transducer</span>
-                <span class="xray-pin" style="left:49%;top:79%;" data-px="49" data-py="79">5 · Induction Coil Base</span>
-
-                <span class="xray-badge">OPTICAL LOUPE · SWEEP TO REVEAL 5 INTERNAL SENSORS</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- MODE 3: 8-COLORWAY LIQUID RADIAL IRIS TRANSITION -->
-          <div id="panel-cmf" class="sc-panel">
-            <div class="cmf-grid">
-              <div class="tilt-frame" data-tilt>
-                <div id="cmf-stage" class="cmf-stage">
-                  <div class="cmf-layer">
-                    <img id="cmf-base-img" src="assets/interactive/colorways/01_cream.webp" alt="Smart Cooker Ceramic Cream colorway" />
-                  </div>
-                  <div id="cmf-incoming-layer" class="cmf-layer incoming">
-                    <img id="cmf-incoming-img" src="assets/interactive/colorways/01_cream.webp" alt="" />
-                  </div>
-                  <span id="cmf-stage-tag" class="cmf-stage-tag">01 · CERAMIC CREAM · MATTE MINERAL</span>
-                </div>
-              </div>
-
-              <div>
-                <div style="margin-bottom:16px;">
-                  <div class="sec-sub">Active Edition</div>
-                  <div id="cmf-active-name" style="font-size:26px;font-weight:700;letter-spacing:-0.025em;margin-top:4px;">Ceramic Cream</div>
-                </div>
-                <div class="cmf-swatches" role="list">
-                  <button class="swatch-btn active" type="button" data-num="01" data-name="Ceramic Cream" data-tone="Matte Mineral" data-halo="rgba(232,216,195,0.18)" data-src="assets/interactive/colorways/01_cream.webp">
-                    <span class="swatch-chip" style="background:#f3e6d6"></span>
-                    <span><span class="swatch-name">Ceramic Cream</span><span class="swatch-tone">Matte Mineral</span></span>
-                  </button>
-                  <button class="swatch-btn" type="button" data-num="02" data-name="Sage Mist" data-tone="Soft Botanical" data-halo="rgba(167,187,168,0.20)" data-src="assets/interactive/colorways/02_sage.webp">
-                    <span class="swatch-chip" style="background:#b7c9b8"></span>
-                    <span><span class="swatch-name">Sage Mist</span><span class="swatch-tone">Soft Botanical</span></span>
-                  </button>
-                  <button class="swatch-btn" type="button" data-num="03" data-name="Cloud Slate" data-tone="Cool Neutral" data-halo="rgba(148,176,204,0.20)" data-src="assets/interactive/colorways/03_mist.webp">
-                    <span class="swatch-chip" style="background:#c5d0db"></span>
-                    <span><span class="swatch-name">Cloud Slate</span><span class="swatch-tone">Cool Neutral</span></span>
-                  </button>
-                  <button class="swatch-btn" type="button" data-num="04" data-name="Warm Sand" data-tone="Earth Stone" data-halo="rgba(216,194,163,0.18)" data-src="assets/interactive/colorways/04_sand.webp">
-                    <span class="swatch-chip" style="background:#dfd1be"></span>
-                    <span><span class="swatch-name">Warm Sand</span><span class="swatch-tone">Earth Stone</span></span>
-                  </button>
-                  <button class="swatch-btn" type="button" data-num="05" data-name="Obsidian Matte" data-tone="Graphite Anodised" data-halo="rgba(111,163,199,0.16)" data-src="assets/interactive/colorways/05_obsidian.webp">
-                    <span class="swatch-chip" style="background:#26292e"></span>
-                    <span><span class="swatch-name">Obsidian Matte</span><span class="swatch-tone">Graphite Anodised</span></span>
-                  </button>
-                  <button class="swatch-btn" type="button" data-num="06" data-name="Terracotta Clay" data-tone="Kiln Glaze" data-halo="rgba(217,109,75,0.22)" data-src="assets/interactive/colorways/06_terracotta.webp">
-                    <span class="swatch-chip" style="background:#c97358"></span>
-                    <span><span class="swatch-name">Terracotta Clay</span><span class="swatch-tone">Kiln Glaze</span></span>
-                  </button>
-                  <button class="swatch-btn" type="button" data-num="07" data-name="Porcelain White" data-tone="Studio Pure" data-halo="rgba(237,234,226,0.16)" data-src="assets/interactive/colorways/07_porcelain.webp">
-                    <span class="swatch-chip" style="background:#eceae4"></span>
-                    <span><span class="swatch-name">Porcelain White</span><span class="swatch-tone">Studio Pure</span></span>
-                  </button>
-                  <button class="swatch-btn" type="button" data-num="08" data-name="Olive Brass" data-tone="Heritage Utility" data-halo="rgba(145,152,102,0.20)" data-src="assets/interactive/colorways/08_olive.webp">
-                    <span class="swatch-chip" style="background:#7a7f58"></span>
-                    <span><span class="swatch-name">Olive Brass</span><span class="swatch-tone">Heritage Utility</span></span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- MODE 4: SPRING-DAMPED 36-FRAME EXPLODED CHOREOGRAPHY -->
-          <div id="panel-explode" class="sc-panel">
-            <div id="explode-stage" class="explode-stage" data-cursor="SCRUB" title="Drag horizontally to scrub exploded assembly">
-              <img id="explode-img" src="assets/interactive/explode/f_01.webp" alt="Smart Cooker interactive exploded assembly" />
-              <!-- Floating Sub-Assembly Callouts (appear progressively as explosion unfolds!) -->
-              <span class="exp-callout" data-min="28" style="left:65%;top:15%;"><b>1</b>Steam Release Valve</span>
-              <span class="exp-callout" data-min="42" style="left:30%;top:28%;"><b>2</b>Locking Lid &amp; Silicone Seal</span>
-              <span class="exp-callout" data-min="56" style="left:70%;top:44%;"><b>3</b>PTFE-Free Ceramic Inner Pot</span>
-              <span class="exp-callout" data-min="70" style="left:28%;top:64%;"><b>4</b>33.5° Anti-Glare OLED Fascia</span>
-              <span class="exp-callout" data-min="82" style="left:68%;top:79%;"><b>5</b>Single Tactile Rotary Dial</span>
-            </div>
-            <div class="explode-hud">
-              <span>ASSEMBLED</span>
-              <input id="explode-range" type="range" min="1" max="36" value="1" aria-label="Exploded view frame" />
-              <span id="explode-pct">0% EXPLODED</span>
-              <button id="explode-play" class="mini-btn" type="button">Auto-Explode ▶</button>
-            </div>
-          </div>
-
+        <div class="explode-hud">
+          <span>ASSEMBLED</span>
+          <input id="explode-range" type="range" min="1" max="36" value="1" aria-label="Exploded view frame" />
+          <span id="explode-pct">0% EXPLODED</span>
+          <button id="explode-play" class="mini-btn" type="button">Auto-Explode ▶</button>
         </div>
 
         <div class="lab-footer">
@@ -267,7 +150,11 @@
             </div>
           </div>
           <div>
-            <div class="project-kicker">Industrial Design · CMF · Form</div>
+            <div class="kicker-tags" data-idx="02">
+              <span>Industrial Design</span>
+              <span>CMF</span>
+              <span>Form</span>
+            </div>
             <h3 class="project-title">RUGGED <span>Mosquito Repellent Vaporizer</span></h3>
           </div>
           <p class="project-desc">Reframed from soft bedroom plastic to outdoor gear for camps, farms, and verandas — with in-mould hammertone texture and stepped geological strata.</p>
@@ -292,7 +179,10 @@
             </div>
           </div>
           <div>
-            <div class="project-kicker">Game Design · Lateral Accessibility</div>
+            <div class="kicker-tags" data-idx="03">
+              <span>Game Design</span>
+              <span>Lateral Accessibility</span>
+            </div>
             <h3 class="project-title">The Last Login</h3>
           </div>
           <p class="project-desc">Played entirely with the eyes — no keyboard, mouse, or controller. Built in Unity with a Tobii eye tracker, turning an accessibility constraint into the core storytelling mechanic.</p>
@@ -303,14 +193,6 @@
     </div>
   </section>
 
-  <!-- Elastic Guitar-String Divider 2 -->
-  <div style="background:#05070a">
-    <div class="guitar-divider" data-string="2" data-theme="dark" data-cursor="PLUCK" title="Pluck string">
-      <canvas></canvas>
-      <span class="str-hint">♪ Entering Screening Room</span>
-    </div>
-  </div>
-
   <!-- ==================== 3D PRODUCT FILMS: MOIRE APERTURE SCREENING ROOM ==================== -->
   <section id="films" class="section-films" aria-labelledby="films-h">
     <div class="container">
@@ -319,7 +201,7 @@
         <span class="sec-sub">Blender Cycles · Commercial Motion · Sound Design</span>
       </div>
       <p class="films-intro reveal">
-        Hover any frame to preview motion, or click to launch full-screen cinema playback with sound design (ambient guitar automatically softens while films play).
+        Hover any frame to preview motion, or click to launch full-screen cinema playback with sound design.
       </p>
 
       <div class="films-grid">
@@ -332,7 +214,10 @@
             <span class="film-dur">00:15 · SFX</span>
           </div>
           <div class="film-body">
-            <div class="film-kicker">Exploded Architecture · Cycles</div>
+            <div class="kicker-tags" data-idx="01">
+              <span>Exploded Architecture</span>
+              <span>Cycles</span>
+            </div>
             <h3>Smart Cooker — Exploded Film</h3>
             <p>Staggered 8-part sub-assembly reveal with synchronized mechanical sound design.</p>
           </div>
@@ -347,7 +232,10 @@
             <span class="film-dur">00:30 · 60 FPS</span>
           </div>
           <div class="film-body">
-            <div class="film-kicker">Built From Product Photos Only · No CAD</div>
+            <div class="kicker-tags" data-idx="02">
+              <span>Built From Photos Only</span>
+              <span>No CAD</span>
+            </div>
             <h3>Electric Tiffin — 3D Commercial</h3>
             <p>Kitchen lighting, steam simulation, and exploded stainless-steel container stack reconstructed purely from photographs.</p>
           </div>
@@ -362,7 +250,10 @@
             <span class="film-dur">00:30 · CMF</span>
           </div>
           <div class="film-body">
-            <div class="film-kicker">Surface &amp; Material Study · Cycles</div>
+            <div class="kicker-tags" data-idx="03">
+              <span>Surface &amp; Material Study</span>
+              <span>Cycles</span>
+            </div>
             <h3>RUGGED — Vaporizer Film</h3>
             <p>Macro surface study highlighting in-mould hammertone finish, stepped bands, and active LED indicator states.</p>
           </div>
@@ -372,14 +263,20 @@
           <a href="https://www.behance.net/gallery/259002703/Handheld-Diagnostic-Instrument-3D-Product-Film" target="_blank" rel="noopener" style="display:block;color:inherit">
             <div class="film-media" style="background:radial-gradient(circle at 35% 40%, #242b38 0%, #090b0f 100%);display:grid;place-items:center;padding:32px;text-align:center;">
               <div>
-                <div class="film-kicker" style="margin-bottom:10px;">MEDTECH · 29-PART CUTAWAY</div>
+                <div class="kicker-tags" data-idx="04" style="justify-content:center;margin-bottom:10px;">
+                  <span>MedTech</span>
+                  <span>29-Part Cutaway</span>
+                </div>
                 <div style="font-size:26px;font-weight:700;letter-spacing:-0.02em;color:#edeae2;">Handheld Diagnostic Instrument</div>
                 <div style="margin-top:12px;font-family:var(--mono);font-size:11.5px;color:var(--accent);">Watch on Behance ↗</div>
               </div>
               <span class="film-dur">00:25 · BEHANCE</span>
             </div>
             <div class="film-body">
-              <div class="film-kicker">STEP / SolidWorks → Blender Cycles</div>
+              <div class="kicker-tags" data-idx="04">
+                <span>STEP / SolidWorks</span>
+                <span>Blender Cycles</span>
+              </div>
               <h3>Handheld Diagnostic Instrument — Launch Film</h3>
               <p>25-second launch film with 29-part exploded view, internal optical cutaway, and 6 CMF colourways.</p>
             </div>
@@ -389,13 +286,7 @@
     </div>
   </section>
 
-  <!-- Elastic Guitar-String Divider 3 -->
-  <div class="guitar-divider" data-string="4" data-theme="dark" data-cursor="PLUCK" title="Pluck string">
-    <canvas></canvas>
-    <span class="str-hint">♪ Pluck string</span>
-  </div>
-
-  <!-- ==================== ABOUT + PLAYABLE 6-STRING GUITAR FRETBOARD ==================== -->
+  <!-- ==================== ABOUT ==================== -->
   <section id="about" class="section-about container" aria-labelledby="about-h">
     <div class="sec-head reveal">
       <h2 id="about-h">About</h2>
@@ -407,27 +298,7 @@
       <div class="about-copy reveal">
         <p class="lead">I studied Mechanical Engineering, worked on process engineering for a biogas project, and moved into design to make products that are both functional and easy to use.</p>
         <p>After my B.E. at MIT, Anna University (2020 – 2024), I joined Enmas EPC Power Projects Ltd as a Graduate Engineer Trainee. Now pursuing my M.Des at IIT Kanpur, I start from real-world constraints, test early with people, and let engineering inform the form — from accessible interaction to tactile CMF and 3D product films.</p>
-
-        <!-- Playable 6-String Guitar Fretboard -->
-        <div class="guitar-box">
-          <div class="guitar-box-top">
-            <div>
-              <div class="guitar-box-kicker">Off the grid · Playable Acoustic Guitar</div>
-              <p class="guitar-box-sub">Away from CAD, I play guitar — glide across the 6 strings below to strum a soulful chord.</p>
-            </div>
-          </div>
-          <div class="chord-row" role="group" aria-label="Select guitar chord">
-            <button class="chord-btn active" data-chord="Dmaj9" type="button">Dmaj9</button>
-            <button class="chord-btn" data-chord="Bm7" type="button">Bm7</button>
-            <button class="chord-btn" data-chord="Gmaj7" type="button">Gmaj7</button>
-            <button class="chord-btn" data-chord="Em9" type="button">Em9</button>
-            <button class="chord-btn" data-chord="Asus2" type="button">Asus2</button>
-            <button class="chord-btn" id="btn-strum" type="button" style="border-color:var(--accent);color:var(--accent);">Strum ♪</button>
-          </div>
-          <div id="guitar-fretboard" data-cursor="STRUM" title="Glide vertically across strings to strum">
-            <canvas></canvas>
-          </div>
-        </div>
+        <p class="about-hobby">Apart from my career in engineering and industrial design, I love playing the guitar — it keeps my sense of rhythm, patience, and craft grounded.</p>
       </div>
     </div>
   </section>
