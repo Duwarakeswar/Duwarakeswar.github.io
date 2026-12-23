@@ -25,18 +25,7 @@
     });
   }
 
-  // ==================== 2. 5-TWEAK LABEL STYLE SWITCHER ====================
-  const dockBtns = document.querySelectorAll('[data-set-label]');
-  dockBtns.forEach((btn, idx) => {
-    btn.addEventListener('click', () => {
-      const style = btn.dataset.setLabel;
-      document.documentElement.setAttribute('data-label-style', style);
-      dockBtns.forEach((b) => b.classList.toggle('active', b === btn));
-      chime(idx);
-    });
-  });
-
-  // ==================== 3. CUSTOM INERTIA CURSOR FOLLOWER ====================
+  // ==================== 2. CUSTOM INERTIA CURSOR FOLLOWER ====================
   const cursorRing = document.getElementById('cursor-ring');
   const cursorLabel = document.getElementById('cursor-label');
   if (cursorRing && window.matchMedia('(hover: hover)').matches) {
